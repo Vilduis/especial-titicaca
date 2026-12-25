@@ -384,5 +384,89 @@
     "origin": "src/features/05-Capachica/assets/totora-podrida.png",
     "treatment": "WebP en lienzo común de 468×1239 px, centrado por el bulbo",
     "bytes": 51432
+  },
+  {
+    "file": "public/media/capachica/testimonios/juliana-sentada.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/juliana-seated.webp",
+    "treatment": "WebP con alfa, 900px de alto, sin márgenes transparentes, gamma 0,72",
+    "bytes": 43886
+  },
+  {
+    "file": "public/media/capachica/testimonios/victor-de-pie.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/victor-stand.webp",
+    "treatment": "WebP con alfa, 900px de alto, sin márgenes transparentes, gamma 0,72",
+    "bytes": 29342
+  },
+  {
+    "file": "public/media/capachica/testimonios/feliciana-sentada.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/feliciana-seated.webp",
+    "treatment": "WebP con alfa, 900px de alto, sin márgenes transparentes, gamma 0,72",
+    "bytes": 35058
+  },
+  {
+    "file": "public/media/capachica/testimonios/juliana.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/juliana-character.webp",
+    "treatment": "WebP con alfa, 1200px de alto, sin márgenes transparentes, gamma 0,72",
+    "bytes": 66404
+  },
+  {
+    "file": "public/media/capachica/testimonios/victor.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/victor-character.webp",
+    "treatment": "WebP con alfa, 1200px de alto, sin márgenes transparentes, gamma 0,72",
+    "bytes": 44482
+  },
+  {
+    "file": "public/media/capachica/testimonios/feliciana.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/feliciana-character.webp",
+    "treatment": "WebP con alfa, 1200px de alto, sin márgenes transparentes, gamma 0,72",
+    "bytes": 55466
+  },
+  {
+    "file": "public/media/capachica/testimonios/fondo.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/testimonials-background.webp",
+    "treatment": "WebP, ancho 1920px, gamma 0,65",
+    "bytes": 74384
+  },
+  {
+    "file": "public/media/capachica/testimonios/fondo-mobile.webp",
+    "origin": "src/features/05-Capachica/assets/testimonials/images/testimonials-background-mobile.webp",
+    "treatment": "WebP, ancho 412px, gamma 0,65",
+    "bytes": 36304
+  },
+  {
+    "file": "public/media/capachica/audio/juliana_1.mp3",
+    "origin": "src/features/05-Capachica/assets/audios/juliana_1.mp3",
+    "treatment": "Copia sin cambios",
+    "bytes": 339850
+  },
+  {
+    "file": "public/media/capachica/audio/juliana_2.mp3",
+    "origin": "src/features/05-Capachica/assets/audios/juliana_2.mp3",
+    "treatment": "Copia sin cambios",
+    "bytes": 361166
+  },
+  {
+    "file": "public/media/capachica/audio/victor_1.mp3",
+    "origin": "src/features/05-Capachica/assets/audios/victor_1.mp3",
+    "treatment": "Copia sin cambios",
+    "bytes": 412168
+  },
+  {
+    "file": "public/media/capachica/audio/feliciana_1.mp3",
+    "origin": "src/features/05-Capachica/assets/audios/feliciana_1.mp3",
+    "treatment": "Copia sin cambios",
+    "bytes": 514139
+  },
+  {
+    "file": "public/media/capachica/audio/feliciana_2.mp3",
+    "origin": "src/features/05-Capachica/assets/audios/feliciana_2.mp3",
+    "treatment": "Copia sin cambios",
+    "bytes": 297219
+  },
+  {
+    "file": "public/media/capachica/audio/feliciana_3.mp3",
+    "origin": "src/features/05-Capachica/assets/audios/feliciana_3.mp3",
+    "treatment": "Copia sin cambios",
+    "bytes": 684040
   }
 ]

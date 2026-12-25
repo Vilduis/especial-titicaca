@@ -11,6 +11,8 @@ interface TextStep {
 interface ScreenStep {
   id: string
   screen: ReactNode
+  /** The camera of a 3D scene rests on the next step's key; by default, on the previous one. */
+  camera?: 'next'
   heading?: never
   content?: never
 }

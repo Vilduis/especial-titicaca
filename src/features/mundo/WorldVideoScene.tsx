@@ -27,7 +27,8 @@ type Knot = readonly [scroll: number, shot: number]
 /**
  * Scroll → shot, measured on the laid out steps: the camera's k-th key meets the
  * centre of the k-th text step, and a full-screen step holds the shot on the key
- * before it until the step lets go of the screen.
+ * before it until the step lets go of the screen. One marked `data-camera="next"`
+ * instead brings the camera to the following key as soon as it fills the screen.
  */
 function stepKnots(section: HTMLElement): Knot[] {
   const top = section.getBoundingClientRect().top
@@ -39,9 +40,12 @@ function stepKnots(section: HTMLElement): Knot[] {
   return steps.map((step) => {
     const box = step.getBoundingClientRect()
     const screen = step.classList.contains('scene-step-screen')
+    const ahead = step.getAttribute('data-camera') === 'next'
     if (!screen) key = next++
+    else if (ahead) key = next
     const spare = box.height - innerHeight
-    return [(box.top - top + (screen ? spare : spare / 2)) / travel, key / last]
+    const rest = screen ? (ahead ? 0 : spare) : spare / 2
+    return [(box.top - top + rest) / travel, key / last]
   })
 }
 

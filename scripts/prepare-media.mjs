@@ -115,6 +115,37 @@ for (const [name, plant, left] of [['totora-sana', 'sana', 0], ['totora-enferma'
   await record(path, origin, 'WebP en lienzo común de 468×1239 px, centrado por el bulbo')
 }
 
+// The testimonies of Capachica. Their pictures were lit for dusk: a gamma curve
+// opens the shadows for the daylight shore without burning the white blouses.
+const testimonials = 'src/features/05-Capachica/assets/testimonials/images'
+const daylight = async (input, gamma) => {
+  const { data, info } = await input.raw().toBuffer({ resolveWithObject: true })
+  for (let i = 0; i < data.length; i++) if (info.channels !== 4 || i % 4 !== 3) data[i] = Math.round(255 * (data[i] / 255) ** gamma)
+  return sharp(data, { raw: info })
+}
+for (const [file, name, height] of [
+  ['juliana-seated', 'juliana-sentada', 900], ['victor-stand', 'victor-de-pie', 900], ['feliciana-seated', 'feliciana-sentada', 900],
+  ['juliana-character', 'juliana', 1200], ['victor-character', 'victor', 1200], ['feliciana-character', 'feliciana', 1200],
+]) {
+  const origin = `${testimonials}/${file}.webp`
+  const path = await output(`media/capachica/testimonios/${name}.webp`)
+  const figure = sharp(resolve(source, origin)).trim().resize({ height, withoutEnlargement: true }).ensureAlpha()
+  await (await daylight(figure, 0.72)).webp({ quality: 86, alphaQuality: 90 }).toFile(path)
+  await record(path, origin, `WebP con alfa, ${height}px de alto, sin márgenes transparentes, gamma 0,72`)
+}
+for (const [file, name, width] of [['testimonials-background', 'fondo', 1920], ['testimonials-background-mobile', 'fondo-mobile', 412]]) {
+  const origin = `${testimonials}/${file}.webp`
+  const path = await output(`media/capachica/testimonios/${name}.webp`)
+  await (await daylight(sharp(resolve(source, origin)).resize({ width }).removeAlpha(), 0.65)).webp({ quality: 82 }).toFile(path)
+  await record(path, origin, `WebP, ancho ${width}px, gamma 0,65`)
+}
+for (const file of ['juliana_1', 'juliana_2', 'victor_1', 'feliciana_1', 'feliciana_2', 'feliciana_3']) {
+  const origin = `src/features/05-Capachica/assets/audios/${file}.mp3`
+  const path = await output(`media/capachica/audio/${file}.mp3`)
+  await copyFile(resolve(source, origin), path)
+  await record(path, origin, 'Copia sin cambios')
+}
+
 await mkdir(resolve(root, 'docs'), { recursive: true })
 await writeFile(resolve(root, 'docs/media-manifest.json'), JSON.stringify(records, null, 2) + '\n')
 console.log(`Preparados ${records.length} recursos: ${(records.reduce((sum, asset) => sum + asset.bytes, 0) / 1048576).toFixed(1)} MB. Procedencia: docs/media-manifest.json`)

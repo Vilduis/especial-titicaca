@@ -8,10 +8,10 @@ import { capachicaDescription, capachicaStills } from './capachica.scene'
 
 const scene = { id: 'capachica', label: 'Capachica', steps: capachicaSteps }
 
-// The chapter scrolls 1810svh (120 of lead, eleven text steps of 130, the totora's
-// 230, less one screen): the flight and the opening take its first 135svh, and the
+// The chapter scrolls 2040svh (120 of lead, twelve text steps of 130, two
+// full-screen steps of 230, less one screen): the flight and the opening take its first 135svh, and the
 // window is fully open as the first step is centred.
-const timeline: WorldVideoTimeline = { flight: [0, 95 / 1810], open: [63 / 1810, 135 / 1810], video: 'steps' }
+const timeline: WorldVideoTimeline = { flight: [0, 95 / 2040], open: [63 / 2040, 135 / 2040], video: 'steps' }
 
 export function CapachicaChapter() {
   const world = useWorldEnabled()

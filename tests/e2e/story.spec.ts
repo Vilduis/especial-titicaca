@@ -186,7 +186,7 @@ test('los anchos de lectura no tienen desbordamiento horizontal', async ({ page 
   }
 })
 
-test('Capachica: la orilla se abre en 3D, sus trece pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
+test('Capachica: la orilla se abre en 3D, sus catorce pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/#capachica')
@@ -199,9 +199,9 @@ test('Capachica: la orilla se abre en 3D, sus trece pasos siguen en orden y sin 
   const texts = [
     'Los totorales del lago se están reduciendo', 'EL DETERIORO DE LA TOTORA', 'aproximadamente 42 mil habitantes', 'Riesgos de salud en', 'Ciclo de contagio',
     'ceguera, lagrimeo, legañas', 'los pobladores sacrifican al animal', 'problemas gastrointestinales agudos', 'productores de Capachica',
-    'enfermedades renales', 'reclamos de las comunidades', 'atención especializada', 'Promesas sin respuestas',
+    'LAS VOCES QUE NADIE ESCUCHA', 'enfermedades renales', 'reclamos de las comunidades', 'atención especializada', 'Promesas sin respuestas',
   ]
-  await expect(steps).toHaveCount(13)
+  await expect(steps).toHaveCount(14)
   await expect(steps).toContainText(texts)
   // Back at the start, every chapter scene has let go of its canvas: only the world's is left.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
@@ -310,6 +310,89 @@ test('la comparación de la totora responde al puntero y al teclado, deja despla
   await page.keyboard.press('End')
   await expect(slider).toHaveAttribute('aria-valuetext', 'Totora sana')
   await expect(step.locator('.totora')).toHaveAttribute('style', /--totora-v: 1\.0000/)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+  expect(errors).toEqual([])
+})
+
+test('los testimonios se abren con clic o teclado, avanzan con su audio, devuelven el foco y callan al salir', async ({ page }) => {
+  const errors: string[] = []
+  const audios: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('request', (request) => { if (request.url().endsWith('.mp3')) audios.push(request.url()) })
+  await page.goto('/#capachica-testimonios')
+  await opened(page)
+  const step = page.locator('#capachica-testimonios')
+  const audio = step.locator('audio')
+  const figure = (name: string) => step.getByRole('button', { name: `Ver testimonio de ${name}` })
+  const card = (name: string) => step.getByRole('group', { name })
+  const next = step.getByRole('button', { name: 'Continuar testimonio' })
+  const close = step.getByRole('button', { name: 'Cerrar testimonio' })
+  const paused = () => audio.evaluate((element: HTMLAudioElement) => element.paused)
+  const source = () => audio.evaluate((element: HTMLAudioElement) => element.src.split('/').at(-1))
+  const enter = () => step.evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
+
+  await expect(step.getByRole('heading', { level: 2 })).toHaveText('LAS VOCES QUE NADIE ESCUCHA')
+  await expect(step).toContainText('Haz click en los pobladores para conocer su historia')
+  await expect(step.locator('.testimonios-figure')).toHaveCount(3)
+  await expect(step.locator('.testimonios')).toHaveCSS('opacity', '1')
+  for (const image of await step.locator('.testimonios-figure img').all()) await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0)
+  expect(audios).toEqual([])
+
+  await figure('Juliana Churata').click()
+  await expect(card('Juliana Churata')).toBeFocused()
+  await expect(card('Juliana Churata')).toContainText('La contaminación viene de ese río.')
+  await expect(step.locator('.testimonios-group')).toHaveAttribute('inert', '')
+  await expect.poll(paused).toBe(false)
+  await expect(step.getByRole('button', { name: 'Pausar audio' })).toBeVisible()
+  expect(await source()).toBe('juliana_1.mp3')
+  await audio.dispatchEvent('ended')
+  await expect(card('Juliana Churata')).toContainText('Mis pies me duelen demasiado.')
+  await expect.poll(source).toBe('juliana_2.mp3')
+  await audio.dispatchEvent('ended')
+  await expect(card('Juliana Churata')).toContainText('Mis pies me duelen demasiado.')
+  await expect(step.getByRole('button', { name: 'Reproducir audio' })).toBeVisible()
+  await close.click()
+  await expect(card('Juliana Churata')).toHaveCount(0)
+  await expect(figure('Juliana Churata')).toBeFocused()
+  expect(await paused()).toBe(true)
+
+  await figure('Feliciana Suaña').focus()
+  await page.keyboard.press('Enter')
+  await expect(card('Feliciana Suaña')).toContainText('Yo estoy enferma por metales pesados')
+  await step.getByRole('button', { name: 'Pausar audio' }).click()
+  expect(await paused()).toBe(true)
+  // Silent, moving on stays silent; turning the sound back on plays this fragment.
+  await next.click()
+  await expect(card('Feliciana Suaña')).toContainText('Desde ahora ya no lo consumimos.')
+  expect(await paused()).toBe(true)
+  await step.getByRole('button', { name: 'Reproducir audio' }).click()
+  await expect.poll(paused).toBe(false)
+  expect(await source()).toBe('feliciana_2.mp3')
+  await next.click()
+  await expect(card('Feliciana Suaña')).toContainText('Mi hija también tiene metal pesado')
+  await page.keyboard.press('Escape')
+  await expect(card('Feliciana Suaña')).toHaveCount(0)
+  await expect(figure('Feliciana Suaña')).toBeFocused()
+  expect(await paused()).toBe(true)
+
+  // The page still scrolls with a person open, and leaving the step closes and silences.
+  await figure('Victor Chata Grande').click()
+  await expect(card('Victor Chata Grande')).toContainText('Para el ganado estamos consumiendo agua')
+  await expect.poll(paused).toBe(false)
+  await page.locator('#capachica-reclamos').evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
+  await expect(card('Victor Chata Grande')).toHaveCount(0)
+  expect(await paused()).toBe(true)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.story-root')).toHaveAttribute('data-motion', 'reduced')
+  await enter()
+  await expect(step.locator('.testimonios-background')).toBeVisible()
+  await figure('Victor Chata Grande').click()
+  await expect(card('Victor Chata Grande')).toContainText('Para el ganado estamos consumiendo agua')
+  await expect.poll(paused).toBe(false)
+  await close.click()
+  await expect(figure('Victor Chata Grande')).toBeFocused()
+  expect(await paused()).toBe(true)
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   expect(errors).toEqual([])
 })

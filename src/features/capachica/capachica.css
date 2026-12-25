@@ -41,3 +41,27 @@
 [data-motion="reduced"] .totora-sway { animation: none; }
 [data-motion="reduced"] .totora-card { opacity: 1; transform: none; }
 [data-motion="reduced"] .totora-rest { opacity: 1; }
+
+/* The testimonies. Figures stand on the ground of the shore; on wide screens the
+   group lines up with the house, which the camera holds left of the centre. */
+.testimonios { --seat: min(46svh, 27vw); }
+@media (max-width: 767px) { .testimonios { --seat: min(40svh, 44vw); } }
+@media (min-width: 768px) { .testimonios[data-world] .testimonios-cast { translate: calc(9svh - 22vw); } }
+.testimonios-figure img { height: var(--seat); }
+.testimonios-figure-victor { z-index: 1; margin-bottom: -3svh; }
+.testimonios-figure-victor img { height: calc(var(--seat) * 1.35); }
+/* Contact shadow. */
+.testimonios-figure::before { content: ''; position: absolute; bottom: -.9svh; left: 2%; right: 2%; height: 3.4svh; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-map) 60%, transparent), transparent); }
+/* Here, not in utilities: the global button reset outranks them. */
+.testimonios-control { border: 2px solid rgb(255 255 255 / 60%); background: var(--color-map); }
+/* White and dark rings read on the pale shore and on the dusk picture alike. */
+.testimonios-figure:focus-visible, .testimonios-control:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 7px var(--color-map); }
+.testimonios-figure:focus-visible { border-radius: 1rem; }
+.testimonios h2, .testimonios-group > p { text-shadow: 0 1px 12px var(--color-map), 0 0 3px var(--color-map); }
+.testimonios-group, .testimonios-dim { transition: opacity .6s ease; }
+.testimonios-dim { opacity: 0; pointer-events: none; }
+.testimonios[data-open] .testimonios-dim { opacity: 1; backdrop-filter: blur(5px); }
+.testimonios[data-open] .testimonios-group { opacity: 0; }
+.testimonios-person { animation: testimonios-in .6s ease both; }
+.testimonios-fragment { animation: testimonios-in .4s ease both; }
+@keyframes testimonios-in { from { opacity: 0; } to { opacity: 1; } }
