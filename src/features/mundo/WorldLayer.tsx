@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useMediaQuery } from '../../core/accessibility/useMediaQuery'
 import { completeTask, trackTask } from '../../core/loading/loading-progress'
 import { isSoftwareRenderer, setWorldReady, useWorldCovered, useWorldEnabled, useWorldReady } from './world-progress'
+import type { BasinMarker } from './world.config'
 
 // three.js stays out of the main bundle; the cover illustration covers the wait.
 const TiticacaWorld = lazy(() => trackTask('world', import('./TiticacaWorld')))
@@ -12,7 +13,7 @@ const TiticacaWorld = lazy(() => trackTask('world', import('./TiticacaWorld')))
  * It only renders while a window is on screen, so the camera keeps its place
  * between chapters instead of cutting.
  */
-export function WorldLayer() {
+export function WorldLayer({ basinMarkers }: { basinMarkers: readonly BasinMarker[] }) {
   const enabled = useWorldEnabled()
   const compact = useMediaQuery('(max-width: 767px)')
   const [software] = useState(isSoftwareRenderer)
@@ -44,7 +45,7 @@ export function WorldLayer() {
   if (!enabled) return null
   return <div className={`world-layer${ready ? ' is-ready' : ''}${visible ? '' : ' is-idle'}`} aria-hidden="true">
     <Suspense fallback={null}>
-      <TiticacaWorld active={visible && !covered} compact={compact} lite={compact || software} onReady={() => { setWorldReady(true); completeTask('firstFrame') }} />
+      <TiticacaWorld active={visible && !covered} compact={compact} lite={compact || software} basinMarkers={basinMarkers} onReady={() => { setWorldReady(true); completeTask('firstFrame') }} />
     </Suspense>
   </div>
 }

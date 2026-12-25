@@ -3,10 +3,10 @@ import type { CSSProperties, MouseEvent, PointerEvent } from 'react'
 import { useGSAP } from '../../core/scroll/gsap'
 import { asset } from '../../core/media/asset'
 import { nearestLabel, trackChapter, useWorldEnabled, worldFrame } from '../mundo/world-progress'
+import { metalMarkerId } from './basin-markers'
 import { basins, levels } from './basins.content'
 
-const labelPrefix = 'metales-'
-const labelIds = basins.map((basin) => labelPrefix + basin.id)
+const labelIds = basins.map((basin) => metalMarkerId(basin.id))
 
 // Same fields and wording as the original map popup.
 function BasinDetail({ basin }: { basin: (typeof basins)[number] }) {
@@ -83,7 +83,8 @@ function MetalsWorld({ basin, selected, onSelect }: MetalsWorldProps) {
   // The label text sits above its anchor, so aim slightly above it.
   const labelAt = (event: MouseEvent | PointerEvent) => {
     if ((event.target as HTMLElement).closest('.world-panel')) return null
-    return nearestLabel(event.clientX, event.clientY + 18, labelIds)?.slice(labelPrefix.length) ?? null
+    const label = nearestLabel(event.clientX, event.clientY + 18, labelIds)
+    return basins.find((item) => metalMarkerId(item.id) === label)?.id ?? null
   }
 
   return <section className="metals-section metals-world" id="metales" tabIndex={-1} aria-labelledby="metals-title">

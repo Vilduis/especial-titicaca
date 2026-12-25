@@ -6,11 +6,13 @@ import { DischargesMap } from '../features/mapa-titicaca/DischargesMap'
 import { WorldLayer } from '../features/mundo/WorldLayer'
 import { EcosystemChapter } from '../features/ecosistema/EcosystemChapter'
 import { LoadingScreen } from '../features/carga/LoadingScreen'
+import { basinMarkers } from '../features/mapa-titicaca/basin-markers'
+import { coverContent } from '../features/portada/portada.content'
 
 export function StoryPage() {
   return <>
-    <LoadingScreen />
-    <WorldLayer />
+    <LoadingScreen title={coverContent.title} subtitle={coverContent.subtitle} />
+    <WorldLayer basinMarkers={basinMarkers} />
     <main id="contenido">
       <PortadaChapter />
       <JuliacaChapter part="river" />

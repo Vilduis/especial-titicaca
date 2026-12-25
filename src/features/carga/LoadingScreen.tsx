@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from '../../core/scroll/gsap'
 import { useStoryScroll } from '../../core/scroll/scroll-context'
 import { completeTask, useLoadingProgress } from '../../core/loading/loading-progress'
-import { coverContent } from '../portada/portada.content'
 
 // Past this, the story opens with whatever has arrived.
 const MAX_WAIT = 20000
@@ -14,7 +13,7 @@ const FADE = 1200
  * Opening curtain, after National Geographic's: the title, a thin line and
  * its percentage, while the cover, the fonts and the 3D world arrive.
  */
-export function LoadingScreen() {
+export function LoadingScreen({ title, subtitle }: { title: string; subtitle: string }) {
   const { goTo } = useStoryScroll()
   const target = useLoadingProgress()
   const targetRef = useRef(target)
@@ -93,9 +92,9 @@ export function LoadingScreen() {
   }, [phase, goTo])
 
   if (phase === 'gone') return null
-  return <div ref={root} className={`loader${booted ? ' is-booted' : ''}${phase === 'leaving' ? ' is-leaving' : ''}`} role="progressbar" aria-label={coverContent.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
-    <p className="loader-mark" aria-hidden="true">{coverContent.title}</p>
-    <p className="loader-lede" aria-hidden="true">{coverContent.subtitle}</p>
+  return <div ref={root} className={`loader${booted ? ' is-booted' : ''}${phase === 'leaving' ? ' is-leaving' : ''}`} role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+    <p className="loader-mark" aria-hidden="true">{title}</p>
+    <p className="loader-lede" aria-hidden="true">{subtitle}</p>
     <div className="loader-meter" aria-hidden="true">
       <span className="loader-value" ref={value}>0%</span>
       <span className="loader-track"><span className="loader-fill" ref={fill} /></span>

@@ -6,8 +6,8 @@ import { CatmullRomCurve3, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { buildDetailGeometry, buildLakeMask, buildTerrainGeometry, elevationAt, isLake, loadTerrain, lonLatToWorld, toWorldY, worldToLonLat } from './terrain'
 import type { Terrain } from './terrain'
 import { coataTrace } from './coata-trace'
-import { basinPoints, basinShot, cameraStops, flights, LAKE_LEVEL, portalPoints, worldLabels } from './world.config'
-import type { FlightChapter, LonLat, PortalPoint, WorldLabel } from './world.config'
+import { basinLabels, basinPoints, basinShot, cameraStops, flights, LAKE_LEVEL, portalPoints, worldLabels } from './world.config'
+import type { BasinMarker, FlightChapter, LonLat, PortalPoint, WorldLabel } from './world.config'
 import { worldFrame } from './world-progress'
 
 const FOG = '#6d878e'
@@ -17,19 +17,20 @@ interface WorldProps {
   compact: boolean
   /** Lighter resources: phones and software WebGL. */
   lite: boolean
+  basinMarkers: readonly BasinMarker[]
   onReady: () => void
 }
 
 type LabelRefs = RefObject<(HTMLDivElement | null)[]>
 
-export default function TiticacaWorld({ active, compact, lite, onReady }: WorldProps) {
+export default function TiticacaWorld({ active, compact, lite, basinMarkers, onReady }: WorldProps) {
   const [terrain, setTerrain] = useState<Terrain | null>(null)
   useEffect(() => {
     let alive = true
     void loadTerrain(lite).then((result) => { if (alive) setTerrain(result) })
     return () => { alive = false }
   }, [lite])
-  const labels = useMemo(() => worldLabels.filter((label) => !compact || label.kind !== 'river'), [compact])
+  const labels = useMemo(() => [...worldLabels, ...basinLabels(basinMarkers)].filter((label) => !compact || label.kind !== 'river'), [compact, basinMarkers])
   const labelRefs = useRef<(HTMLDivElement | null)[]>([])
 
   return <>
@@ -125,8 +126,8 @@ function CameraRig({ terrain, compact }: { terrain: Terrain; compact: boolean })
     eye: new CatmullRomCurve3(cameraStops.map((stop) => toPoint(stop.eye, stop.eyeAltitude)), false, 'centripetal'),
     look: new CatmullRomCurve3(cameraStops.map((stop) => toPoint(stop.look, stop.lookAltitude ?? 0)), false, 'centripetal'),
   }), [toPoint])
-  const shots = useMemo(() => new Map(Object.keys(basinPoints).map((id) => {
-    const shot = basinShot(id)
+  const shots = useMemo(() => new Map(Object.entries(basinPoints).map(([id, point]) => {
+    const shot = basinShot(point)
     return [id, { eye: toPoint(shot.eye, shot.eyeAltitude), look: toPoint(shot.look, 0) }]
   })), [toPoint])
   const paths = useMemo(() => new Map(Object.entries(flights).map(([chapter, stops]) => [chapter, {

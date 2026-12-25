@@ -1,6 +1,3 @@
-import { basins, levels } from '../mapa-titicaca/basins.content'
-import { discharges } from '../mapa-titicaca/discharges.content'
-
 // World units are kilometres. Heights are exaggerated so the altiplano relief
 // reads at the scale of a 250 km flight.
 export const LAKE_LEVEL = 3815 // metres, flat water surface in the source DEM
@@ -107,7 +104,7 @@ export interface WorldLabel {
 }
 
 // Reference positions (town centres, lower river courses), not survey points.
-export const basinPoints: Record<string, LonLat> = {
+export const basinPoints = {
   azangaro: [-70.19, -14.91],
   pucara: [-70.37, -15.04],
   ramis: [-69.9, -15.25],
@@ -117,6 +114,16 @@ export const basinPoints: Record<string, LonLat> = {
   lagunillas: [-70.66, -15.77],
   ilave: [-69.64, -16.09],
   coata: [-70.05, -15.53],
+} satisfies Record<string, LonLat>
+export type BasinId = keyof typeof basinPoints
+
+/** A basin label of a focus chapter; chapters supply them through `app`. */
+export interface BasinMarker {
+  id: string
+  name: string
+  basin: BasinId
+  chapter: FocusChapter
+  color?: string
 }
 
 export const worldLabels: WorldLabel[] = [
@@ -124,20 +131,15 @@ export const worldLabels: WorldLabel[] = [
   { id: 'puno', name: 'Puno', at: [-70.022, -15.84], kind: 'city', from: 1.5, to: 2.6, chapters: ['archive', 'bay'] },
   { id: 'coata', name: 'Río Coata', at: [-69.957, -15.556], kind: 'river', from: 1.6, to: 4.6, chapters: ['river', 'chemicals'] },
   { id: 'ramis', name: 'Ramis', at: basinPoints.ramis, kind: 'river', chapters: ['chemicals'] },
-  // Metals: coloured by contamination level, as in the original map.
-  ...basins.map((basin) => ({
-    id: `metales-${basin.id}`, name: basin.short, at: basinPoints[basin.id], kind: 'basin' as const,
-    color: levels[basin.level].color, chapters: ['metals'] as const, basin: basin.id,
-  })),
-  // Discharges: the original graphics have no level colour per basin.
-  ...discharges.map((basin) => ({
-    id: `vertimientos-${basin.id}`, name: basin.name, at: basinPoints[basin.id], kind: 'basin' as const,
-    chapters: ['discharges'] as const, basin: basin.id,
-  })),
 ]
 
+export function basinLabels(markers: readonly BasinMarker[]): WorldLabel[] {
+  return markers.map(({ id, name, basin, chapter, color }) => ({
+    id, name, at: basinPoints[basin], kind: 'basin', color, chapters: [chapter], basin,
+  }))
+}
+
 /** Focus chapters: a shot of one basin, seen from the south with the lake as context. */
-export function basinShot(id: string): CameraStop {
-  const [lon, lat] = basinPoints[id] ?? [-69.9, -15.3]
+export function basinShot([lon, lat]: LonLat): CameraStop {
   return { eye: [lon + 0.04, lat - 0.52], eyeAltitude: 30000, look: [lon, lat - 0.06] }
 }
