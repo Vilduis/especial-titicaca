@@ -468,5 +468,23 @@
     "origin": "src/features/05-Capachica/assets/audios/feliciana_3.mp3",
     "treatment": "Copia sin cambios",
     "bytes": 684040
+  },
+  {
+    "file": "public/media/capachica/salud/arturo.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/campesino-new.png",
+    "treatment": "WebP sin pérdida, tamaño original",
+    "bytes": 21142
+  },
+  {
+    "file": "public/media/capachica/salud/mapa-inicio.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/mapa-inicio.png",
+    "treatment": "WebP sin pérdida, tamaño original",
+    "bytes": 42210
+  },
+  {
+    "file": "public/media/capachica/salud/mapa-ruta.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/mapa-ruta.png",
+    "treatment": "WebP sin pérdida, tamaño original",
+    "bytes": 26664
   }
 ]

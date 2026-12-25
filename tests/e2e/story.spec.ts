@@ -186,7 +186,7 @@ test('los anchos de lectura no tienen desbordamiento horizontal', async ({ page 
   }
 })
 
-test('Capachica: la orilla se abre en 3D, sus catorce pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
+test('Capachica: la orilla se abre en 3D, sus quince pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/#capachica')
@@ -199,9 +199,9 @@ test('Capachica: la orilla se abre en 3D, sus catorce pasos siguen en orden y si
   const texts = [
     'Los totorales del lago se están reduciendo', 'EL DETERIORO DE LA TOTORA', 'aproximadamente 42 mil habitantes', 'Riesgos de salud en', 'Ciclo de contagio',
     'ceguera, lagrimeo, legañas', 'los pobladores sacrifican al animal', 'problemas gastrointestinales agudos', 'productores de Capachica',
-    'LAS VOCES QUE NADIE ESCUCHA', 'enfermedades renales', 'reclamos de las comunidades', 'atención especializada', 'Promesas sin respuestas',
+    'LAS VOCES QUE NADIE ESCUCHA', 'enfermedades renales', 'A 13 Kilómetros del olvido', 'reclamos de las comunidades', 'atención especializada', 'Promesas sin respuestas',
   ]
-  await expect(steps).toHaveCount(14)
+  await expect(steps).toHaveCount(15)
   await expect(steps).toContainText(texts)
   // Back at the start, every chapter scene has let go of its canvas: only the world's is left.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
@@ -393,6 +393,91 @@ test('los testimonios se abren con clic o teclado, avanzan con su audio, devuelv
   await close.click()
   await expect(figure('Victor Chata Grande')).toBeFocused()
   expect(await paused()).toBe(true)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+  expect(errors).toEqual([])
+})
+
+test('la historia de Arturo abre su ruta, que avanza por sus tres tramos, y devuelve el foco al cerrar', async ({ page, isMobile }) => {
+  test.setTimeout(60000) // The three legs draw in real time, twice.
+  const errors: string[] = []
+  const routeRequests: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('request', (request) => { if (request.url().endsWith('mapa-ruta.webp')) routeRequests.push(request.url()) })
+  await page.goto('/#capachica-arturo')
+  await opened(page)
+  const step = page.locator('#capachica-arturo')
+  await expect(step.getByRole('heading', { level: 2 })).toHaveText('MINERÍA Y COBERTURA DE SALUD EN PUNO')
+  await expect(step.getByRole('heading', { level: 3 })).toHaveText('Arturo Ticona: A 13 Kilómetros del olvido')
+  await expect(step).toContainText('"Los doctores me dijeron que no tiene cura", lamenta.')
+  await expect(step).toContainText('donde la salud se sigue midiendo en horas de camino.')
+  await expect(step.locator('.arturo')).toHaveCSS('opacity', '1')
+  const portrait = step.getByRole('img', { name: 'Arturo Ticona' })
+  await expect.poll(() => portrait.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(202)
+  expect(routeRequests).toEqual([])
+
+  const launch = step.getByRole('button', { name: 'Ver su ruta' })
+  const dialog = page.getByRole('dialog')
+  const cards = dialog.locator('.route-card')
+  const texts = [
+    'Arturo salió de su pueblo natal en busca de un lugar con mayor acceso a la salud',
+    'Regresó a Coata con un diagnóstico claro y recién pudo iniciar su tratamiento en San Román.',
+    'debía recorrer 13 kilómetros diarios para recibir tratamiento en una clínica privada.',
+  ]
+  const open = async () => {
+    await launch.focus()
+    await page.keyboard.press('Enter')
+    await expect(dialog).toBeVisible()
+    await expect(page.locator('body')).toHaveCSS('position', 'fixed')
+  }
+  const closed = async () => {
+    await expect(dialog).toHaveCount(0)
+    await expect(launch).toBeFocused()
+    await expect(page.locator('body')).not.toHaveCSS('position', 'fixed')
+  }
+  // Each card stays on screen and leaves the route's three places in sight.
+  const clear = async () => {
+    await expect.poll(() => dialog.evaluate((element) => {
+      const places = [...element.querySelectorAll('[data-arrive] circle:last-child')].map((node) => node.getBoundingClientRect())
+      return [...element.querySelectorAll('.route-card')].filter((card) => getComputedStyle(card).visibility === 'visible').filter((card) => {
+        const box = card.getBoundingClientRect()
+        const outside = box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight
+        return outside || places.some((place) => place.left < box.right && box.left < place.right && place.top < box.bottom && box.top < place.bottom)
+      }).length
+    })).toBe(0)
+  }
+
+  await open()
+  await expect(dialog.locator('ol > li')).toHaveCount(3)
+  await expect(cards).toContainText(texts)
+  await expect(dialog.getByRole('img', { name: /Arequipa \(Perú\)/ })).toBeVisible()
+  expect(routeRequests).toHaveLength(1)
+  for (let n = 0; n < 3; n++) {
+    await expect(cards.nth(n)).toBeVisible()
+    if (n < 2) await expect(cards.nth(n + 1)).toBeHidden()
+    await expect(dialog.locator(`[data-arrive="${n + 1}"]`).first()).toHaveCSS('opacity', '1')
+    await clear()
+    if (isMobile) {
+      await expect(dialog).toContainText(`Paso ${n + 1} de 3`)
+      if (n < 2) await dialog.getByRole('button', { name: 'Siguiente paso' }).click()
+    }
+  }
+  if (isMobile) await expect(dialog.getByRole('button', { name: 'Siguiente paso' })).toHaveCount(0)
+  else for (const card of await cards.all()) await expect(card).toBeVisible()
+  await page.keyboard.press('Escape')
+  await closed()
+  await open()
+  await dialog.getByRole('button', { name: 'Cerrar' }).click()
+  await closed()
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.story-root')).toHaveAttribute('data-motion', 'reduced')
+  await step.scrollIntoViewIfNeeded()
+  await open()
+  for (const n of isMobile ? [1] : [1, 2, 3]) await expect(dialog.locator(`[data-arrive="${n}"]`).first()).toHaveCSS('opacity', '1')
+  if (isMobile) await expect(dialog).toContainText('Paso 1 de 3')
+  else for (const card of await cards.all()) await expect(card).toHaveCSS('opacity', '1')
+  await page.keyboard.press('Escape')
+  await closed()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   expect(errors).toEqual([])
 })

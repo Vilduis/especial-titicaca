@@ -1,0 +1,14 @@
+/* Lies over the end of the last scene, so the shore darkens into the credits
+   instead of meeting them at an edge. */
+.credits-veil { position: absolute; inset: auto 0 100%; height: 75svh; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--color-deep) 45%, transparent) 45%, var(--color-deep)); }
+[data-motion="reduced"] .credits-veil { display: none; }
+
+/* Here, not in utilities: the global heading rule outranks them. */
+.credits h2 { font-size: clamp(1.75rem, 3.2vw, 3rem); }
+
+/* Where the browser cannot animate to an automatic height, the list just opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .credits details { interpolate-size: allow-keywords; }
+  .credits details::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+  .credits details[open]::details-content { height: auto; }
+}

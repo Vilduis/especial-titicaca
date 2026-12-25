@@ -1,4 +1,5 @@
 import type { StoryStep } from '../../types/story'
+import { ArturoStep } from './salud/ArturoStep'
 import { TestimonialsStep } from './testimonios/TestimonialsStep'
 import { TotoraCompare } from './totora/TotoraCompare'
 
@@ -19,6 +20,7 @@ export const capachicaSteps: StoryStep[] = [
   { id: 'capachica-entrevistados', content: <p>Los entrevistados reportan frecuentes <strong>problemas gastrointestinales afecciones en la piel y dolores de cabeza</strong> asociados al contacto con ríos y canales. Mientras que, los <strong>productores de Capachica</strong> describen casos de infecciones oculares, pérdida de peso y deterioro físico en <strong>alpacas y vacunos,</strong> situaciones que terminan con el sacrificio de los animales.</p> },
   { id: 'capachica-testimonios', screen: <TestimonialsStep />, camera: 'next' },
   { id: 'capachica-renales', content: <p>También se reportan casos de <strong>enfermedades renales</strong> que atribuyen a años de exposición a metales pesados. Los monitoreos han identificado arsénico, plomo y mercurio en distintos ríos de la cuenca, sustancias asociadas a <strong>daños crónicos</strong> en los riñones y el sistema nervioso.</p> },
+  { id: 'capachica-arturo', screen: <ArturoStep /> },
   { id: 'capachica-reclamos', content: <p>Los <strong>reclamos de las comunidades</strong> no son recientes. Desde hace más de una década, pobladores de distintas provincias de Puno <strong>alertan sobre descargas</strong> que llegan a ríos y afluentes vinculados al Titicaca.</p> },
   { id: 'capachica-autoridades', content: <p>Aunque los riesgos han sido reconocidos por las autoridades, muchas <strong>comunidades</strong> siguen enfrentando <strong>dificultades para acceder a atención especializada</strong>. A ello se suman retrasos en proyectos de infraestructura sanitaria que permanecen pendientes en la región.</p> },
   { id: 'capachica-promesas', heading: 'Promesas sin respuestas', content: <p>Durante la última década, el Estado peruano diseñó e implementó mecanismos de inversión pública orientados a la mitigación ambiental y optimización del tratamiento de aguas residuales en la región Puno.</p> },

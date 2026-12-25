@@ -32,7 +32,7 @@ export function PersonView({ person, index, playing, onNext, onClose, onToggleAu
       aria-describedby={textId}
       tabIndex={-1}
     >
-      <p className="absolute top-0 left-1/2 w-max max-w-[90%] -translate-1/2 rounded-md bg-(--color-voice-name) px-6 py-2 text-center font-citizen text-lg leading-tight text-(--color-map) md:text-xl">{person.name}</p>
+      <p className="absolute top-0 left-1/2 w-max max-w-[90%] -translate-1/2 rounded-md bg-(--color-jade) px-6 py-2 text-center font-citizen text-lg leading-tight text-(--color-map) md:text-xl">{person.name}</p>
       <div id={textId} aria-live="polite">
         <p className="testimonios-fragment text-center text-base leading-relaxed text-white md:text-[clamp(1.1rem,2.6svh,1.5rem)]" key={index}>{person.fragments[index].text}</p>
       </div>

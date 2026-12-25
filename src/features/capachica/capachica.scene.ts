@@ -20,6 +20,6 @@ export const capachicaStills = [
   still('capachica', 'totora', 'Totoras a la orilla del lago', 0, 4),
   still('capachica-oveja', 'orilla', 'Una oveja junto a las totoras', 4, 6),
   still('capachica-campesino', 'campesino', 'Un campesino revisa a una oveja', 6, 8),
-  still('capachica-pueblo', 'pueblo', 'Una casa de piedra gris del pueblo, frente a los cerros', 8, 11),
-  still('capachica-cerros', 'cerros', 'Una casa frente a los cerros', 11),
+  still('capachica-pueblo', 'pueblo', 'Una casa de piedra gris del pueblo, frente a los cerros', 8, 12),
+  still('capachica-cerros', 'cerros', 'Una casa frente a los cerros', 12),
 ]

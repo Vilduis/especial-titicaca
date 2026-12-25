@@ -146,6 +146,14 @@ for (const file of ['juliana_1', 'juliana_2', 'victor_1', 'feliciana_1', 'felici
   await record(path, origin, 'Copia sin cambios')
 }
 
+// Arturo's portrait and maps. Lossless keeps the maps' thin borders and names sharp.
+for (const [file, name] of [['campesino-new', 'arturo'], ['maps/mapa-inicio', 'mapa-inicio'], ['maps/mapa-ruta', 'mapa-ruta']]) {
+  const origin = `src/assets/images/Capachica/TriangulacionSection/${file}.png`
+  const path = await output(`media/capachica/salud/${name}.webp`)
+  await sharp(resolve(source, origin)).webp({ lossless: true }).toFile(path)
+  await record(path, origin, 'WebP sin pérdida, tamaño original')
+}
+
 await mkdir(resolve(root, 'docs'), { recursive: true })
 await writeFile(resolve(root, 'docs/media-manifest.json'), JSON.stringify(records, null, 2) + '\n')
 console.log(`Preparados ${records.length} recursos: ${(records.reduce((sum, asset) => sum + asset.bytes, 0) / 1048576).toFixed(1)} MB. Procedencia: docs/media-manifest.json`)

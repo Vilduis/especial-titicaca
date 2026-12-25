@@ -65,3 +65,45 @@
 .testimonios-person { animation: testimonios-in .6s ease both; }
 .testimonios-fragment { animation: testimonios-in .4s ease both; }
 @keyframes testimonios-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Arturo. Sizes here because the global heading, paragraph and button rules outrank utilities. */
+.arturo h2 { font-size: clamp(1.4rem, min(3.2vw, 5.4svh), 3rem); }
+.arturo-card { --portrait: clamp(4.5rem, 17svh, 10rem); margin-top: calc(var(--portrait) / 2 + 1.5svh); margin-bottom: 1.5rem; gap: clamp(.5rem, 1.8svh, 1.25rem); padding: calc(var(--portrait) / 2 + .5rem) 1rem 2.25rem; }
+.arturo-portrait { width: var(--portrait); height: var(--portrait); }
+.arturo h3 { font-size: clamp(1rem, min(2vw, 3.2svh), 1.6rem); }
+.arturo-text { gap: .8em; font-size: .875rem; line-height: 1.45; text-wrap: pretty; }
+.arturo-button { padding: .55rem 2.5rem; background: var(--color-cycle); font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: white; }
+@media (min-width: 768px) {
+  .arturo-card { padding-inline: clamp(2rem, 5vw, 4.5rem); }
+  .arturo-text { font-size: clamp(.95rem, min(1.35vw, 2.25svh), 1.25rem); line-height: 1.55; }
+}
+/* Where the story is taller than the screen it flows at its own height. */
+@media (max-width: 767px) and (max-height: 799px), (max-width: 359px), (max-height: 559px) {
+  [id^="capachica"] #capachica-arturo.scene-step.scene-step-screen { min-height: 0; }
+  .arturo { position: relative; }
+}
+
+/* Arturo's route. The map covers the screen, but never crops the route (x 240–1510 of
+   1920), and the cards hang from places on it without leaving the screen. */
+.route-frame { container-type: size; }
+.route-map, .route-card {
+  --map-w: min(max(100cqw, 100cqh * 16 / 9), 100cqw * 1920 / 1270);
+  --map-h: calc(var(--map-w) * 9 / 16);
+  --map-left: clamp(100cqw - var(--map-w), 50cqw - var(--map-w) * .457, 0px);
+  --map-top: calc((100cqh - var(--map-h)) / 2);
+}
+.route-map { position: absolute; left: var(--map-left); top: var(--map-top); width: var(--map-w); height: var(--map-h); }
+.route-label { font-family: var(--font-body); fill: var(--color-muted); stroke: var(--color-map); stroke-width: 4px; paint-order: stroke; }
+.route-card { --card: clamp(17rem, 22vw, 24rem); position: absolute; width: var(--card); left: clamp(1rem, var(--map-left) + var(--map-w) * var(--at) - var(--card) / 2, 100cqw - var(--card) - 1rem); font-size: clamp(.875rem, 1.05vw, 1.125rem); }
+.route-card-1 { --at: .225; bottom: calc(100cqh - var(--map-top) - var(--map-h) * .54); }
+.route-card-2 { --at: .79; top: calc(var(--map-top) + var(--map-h) * .635); }
+.route-card-3 { --at: .77; bottom: calc(100cqh - var(--map-top) - var(--map-h) * .41); }
+.route-close { background: var(--color-map); }
+/* The page's reserved scrollbar gutter would show as a strip beside the map. */
+html:has(.route-dialog) { scrollbar-gutter: auto; }
+/* On tall windows the map ends before the screen does: melt its edges. */
+@media (max-aspect-ratio: 117/100) { .route-map { mask-image: linear-gradient(transparent, black 14%, black 86%, transparent); } }
+/* Small screens: the map above, one card below it. */
+.route-frame[data-compact] .route-map { --map-top: max(0px, (100cqh - 20rem - var(--map-h)) / 2); }
+.route-frame[data-compact] .route-card { --card: min(26rem, 100cqw - 2rem); top: auto; bottom: 5rem; left: calc(50cqw - var(--card) / 2); font-size: .95rem; }
+.route-next { bottom: max(1rem, env(safe-area-inset-bottom)); background: white; color: var(--color-map); }
