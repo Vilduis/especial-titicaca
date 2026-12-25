@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Citizen;
+  src: url('/fonts/Citizen.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Elza;
+  src: url('/fonts/elza-regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-display: Citizen, sans-serif;
+  --font-body: Elza, sans-serif;
+  --color-ink: #122832;
+  --color-deep: #172a32;
+  --color-water: #263e49;
+  --color-map: #151b1b;
+  --color-text: #f1f4f2;
+  --color-muted: #b7c9cd;
+  --color-mist: #e7eeed;
+  --color-accent: #b8d6dc;
+  --color-line: #536b72;
+  --page-gutter: clamp(1.25rem, 6vw, 7rem);
+}

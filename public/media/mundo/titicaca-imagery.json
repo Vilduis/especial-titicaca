@@ -1,0 +1,27 @@
+{
+  "source": "Sentinel-2 cloudless 2016 by EOX IT Services GmbH (https://s2maps.eu), CC BY 4.0. Contains modified Copernicus Sentinel data 2016.",
+  "titicaca-dem": {
+    "desktop": {
+      "file": "titicaca-dem-satelite-3072.webp",
+      "width": 3072,
+      "height": 2560
+    },
+    "mobile": {
+      "file": "titicaca-dem-satelite-1536.webp",
+      "width": 1536,
+      "height": 1280
+    }
+  },
+  "titicaca-detail": {
+    "desktop": {
+      "file": "titicaca-detail-satelite-2560.webp",
+      "width": 2560,
+      "height": 3200
+    },
+    "mobile": {
+      "file": "titicaca-detail-satelite-1280.webp",
+      "width": 1280,
+      "height": 1600
+    }
+  }
+}

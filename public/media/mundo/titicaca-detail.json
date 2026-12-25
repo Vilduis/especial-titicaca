@@ -1,0 +1,15 @@
+{
+  "width": 525,
+  "height": 677,
+  "bbox": {
+    "west": -70.24,
+    "east": -69.8,
+    "north": -15.4,
+    "south": -15.95
+  },
+  "kmX": 47.15919065173938,
+  "kmZ": 60.81349999999988,
+  "min": 3355,
+  "max": 4671,
+  "source": "AWS Terrain Tiles (Terrarium), zoom 12"
+}

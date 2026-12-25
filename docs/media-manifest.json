@@ -1,0 +1,310 @@
+[
+  {
+    "file": "public/fonts/Citizen.ttf",
+    "origin": "public/fonts/Citizen.ttf",
+    "treatment": "Copia sin cambios",
+    "bytes": 49764
+  },
+  {
+    "file": "public/fonts/elza-regular.otf",
+    "origin": "public/fonts/elza-regular.otf",
+    "treatment": "Copia sin cambios",
+    "bytes": 135880
+  },
+  {
+    "file": "public/media/portada/descenso-960.webp",
+    "origin": [
+      "src/features/01-Header/assets/cover/band-02.webp",
+      "src/features/01-Header/assets/cover/band-03.webp",
+      "src/features/01-Header/assets/cover/band-04.webp"
+    ],
+    "treatment": "Unión vertical de bandas originales 02–04, sin alterar la ilustración",
+    "bytes": 82544
+  },
+  {
+    "file": "public/media/portada/descenso-1920.webp",
+    "origin": [
+      "src/features/01-Header/assets/cover/band-02.webp",
+      "src/features/01-Header/assets/cover/band-03.webp",
+      "src/features/01-Header/assets/cover/band-04.webp"
+    ],
+    "treatment": "Unión vertical de bandas originales 02–04, sin alterar la ilustración",
+    "bytes": 196212
+  },
+  {
+    "file": "public/media/juliaca/galeria-1-720.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_01.webp",
+    "treatment": "WebP, ancho máximo 720px",
+    "bytes": 132472
+  },
+  {
+    "file": "public/media/juliaca/galeria-1-1440.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_01.webp",
+    "treatment": "WebP, ancho máximo 1440px",
+    "bytes": 247798
+  },
+  {
+    "file": "public/media/juliaca/galeria-2-720.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_02.webp",
+    "treatment": "WebP, ancho máximo 720px",
+    "bytes": 84508
+  },
+  {
+    "file": "public/media/juliaca/galeria-2-1440.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_02.webp",
+    "treatment": "WebP, ancho máximo 1440px",
+    "bytes": 138898
+  },
+  {
+    "file": "public/media/juliaca/galeria-3-720.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_03.webp",
+    "treatment": "WebP, ancho máximo 720px",
+    "bytes": 63664
+  },
+  {
+    "file": "public/media/juliaca/galeria-3-1440.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_03.webp",
+    "treatment": "WebP, ancho máximo 1440px",
+    "bytes": 94704
+  },
+  {
+    "file": "public/media/juliaca/galeria-4-720.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_04.webp",
+    "treatment": "WebP, ancho máximo 720px",
+    "bytes": 56702
+  },
+  {
+    "file": "public/media/juliaca/galeria-4-1440.webp",
+    "origin": "src/features/02-Juliaca/assets/galeria_04.webp",
+    "treatment": "WebP, ancho máximo 1440px",
+    "bytes": 85658
+  },
+  {
+    "file": "public/media/mapas/metales.webp",
+    "origin": "public/mapa_titicaca.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 29594
+  },
+  {
+    "file": "public/media/mapas/metales-mobile.webp",
+    "origin": "public/mapa_titicaca_mobile.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 12170
+  },
+  {
+    "file": "public/media/mapas/vertimientos-1.webp",
+    "origin": "public/images/cuencas1.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 33048
+  },
+  {
+    "file": "public/media/mapas/vertimientos-1-mobile.webp",
+    "origin": "public/images/cuencasmobil1.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 11772
+  },
+  {
+    "file": "public/media/mapas/vertimientos-2.webp",
+    "origin": "public/images/cuencas2.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 69898
+  },
+  {
+    "file": "public/media/mapas/vertimientos-2-mobile.webp",
+    "origin": "public/images/cuencasmobil2.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 24124
+  },
+  {
+    "file": "public/media/mapas/vertimientos-3.webp",
+    "origin": "public/images/cuencas3.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 70364
+  },
+  {
+    "file": "public/media/mapas/vertimientos-3-mobile.webp",
+    "origin": "public/images/cuencasmobil3.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 28158
+  },
+  {
+    "file": "public/media/mapas/vertimientos-4.webp",
+    "origin": "public/images/cuencas4.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 70798
+  },
+  {
+    "file": "public/media/mapas/vertimientos-4-mobile.webp",
+    "origin": "public/images/cuencasmobil4.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 27460
+  },
+  {
+    "file": "public/media/mapas/vertimientos-5.webp",
+    "origin": "public/images/cuencas5.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 69164
+  },
+  {
+    "file": "public/media/mapas/vertimientos-5-mobile.webp",
+    "origin": "public/images/cuencasmobil5.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 27168
+  },
+  {
+    "file": "public/media/mapas/vertimientos-6.webp",
+    "origin": "public/images/cuencas6.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 69238
+  },
+  {
+    "file": "public/media/mapas/vertimientos-6-mobile.webp",
+    "origin": "public/images/cuencasmobil6.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 28438
+  },
+  {
+    "file": "public/media/mapas/vertimientos-7.webp",
+    "origin": "public/images/cuencas7.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 66126
+  },
+  {
+    "file": "public/media/mapas/vertimientos-7-mobile.webp",
+    "origin": "public/images/cuencasmobil7.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 27292
+  },
+  {
+    "file": "public/media/mapas/vertimientos-8.webp",
+    "origin": "public/images/cuencas8.png",
+    "treatment": "WebP, ancho máximo 1920px",
+    "bytes": 65266
+  },
+  {
+    "file": "public/media/mapas/vertimientos-8-mobile.webp",
+    "origin": "public/images/cuencasmobil8.png",
+    "treatment": "WebP, ancho máximo 824px",
+    "bytes": 26794
+  },
+  {
+    "file": "public/media/juliaca/coata-1-desktop.mp4",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_01.mp4",
+    "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
+    "bytes": 931960
+  },
+  {
+    "file": "public/media/juliaca/coata-1-desktop.webp",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_01.mp4",
+    "treatment": "Póster extraído en 0,5 s",
+    "bytes": 78008
+  },
+  {
+    "file": "public/media/juliaca/coata-1-mobile.mp4",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_mob_01.mp4",
+    "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
+    "bytes": 241791
+  },
+  {
+    "file": "public/media/juliaca/coata-1-mobile.webp",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_mob_01.mp4",
+    "treatment": "Póster extraído en 0,5 s",
+    "bytes": 17692
+  },
+  {
+    "file": "public/media/juliaca/coata-2-desktop.mp4",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_02.mp4",
+    "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
+    "bytes": 269499
+  },
+  {
+    "file": "public/media/juliaca/coata-2-desktop.webp",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_02.mp4",
+    "treatment": "Póster extraído en 0,5 s",
+    "bytes": 61264
+  },
+  {
+    "file": "public/media/juliaca/coata-2-mobile.mp4",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_mob_02.mp4",
+    "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
+    "bytes": 85663
+  },
+  {
+    "file": "public/media/juliaca/coata-2-mobile.webp",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_mob_02.mp4",
+    "treatment": "Póster extraído en 0,5 s",
+    "bytes": 14792
+  },
+  {
+    "file": "public/media/juliaca/coata-3-desktop.mp4",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_03.mp4",
+    "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
+    "bytes": 426494
+  },
+  {
+    "file": "public/media/juliaca/coata-3-desktop.webp",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_03.mp4",
+    "treatment": "Póster extraído en 0,5 s",
+    "bytes": 32506
+  },
+  {
+    "file": "public/media/juliaca/coata-3-mobile.mp4",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_mob_03.mp4",
+    "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
+    "bytes": 153281
+  },
+  {
+    "file": "public/media/juliaca/coata-3-mobile.webp",
+    "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_mob_03.mp4",
+    "treatment": "Póster extraído en 0,5 s",
+    "bytes": 10746
+  },
+  {
+    "file": "public/media/ecosistema/suche-480.webp",
+    "origin": "src/features/04-FloraFauna/assets/SUCHE.webp",
+    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
+    "bytes": 17044
+  },
+  {
+    "file": "public/media/ecosistema/suche-960.webp",
+    "origin": "src/features/04-FloraFauna/assets/SUCHE.webp",
+    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
+    "bytes": 34032
+  },
+  {
+    "file": "public/media/ecosistema/boga-480.webp",
+    "origin": "src/features/04-FloraFauna/assets/BOGA.webp",
+    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
+    "bytes": 13686
+  },
+  {
+    "file": "public/media/ecosistema/boga-960.webp",
+    "origin": "src/features/04-FloraFauna/assets/BOGA.webp",
+    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
+    "bytes": 28482
+  },
+  {
+    "file": "public/media/ecosistema/umanto-480.webp",
+    "origin": "src/features/04-FloraFauna/assets/Orestia-cuvieri.webp",
+    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
+    "bytes": 13234
+  },
+  {
+    "file": "public/media/ecosistema/umanto-960.webp",
+    "origin": "src/features/04-FloraFauna/assets/Orestia-cuvieri.webp",
+    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
+    "bytes": 28020
+  },
+  {
+    "file": "public/media/ecosistema/pescado.png",
+    "origin": "src/features/04-FloraFauna/assets/pescado.png",
+    "treatment": "Copia sin cambios",
+    "bytes": 1253
+  },
+  {
+    "file": "public/media/ecosistema/pato.png",
+    "origin": "src/features/04-FloraFauna/assets/pato.png",
+    "treatment": "Copia sin cambios",
+    "bytes": 1388
+  }
+]

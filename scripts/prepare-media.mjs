@@ -1,0 +1,83 @@
+import { copyFile, mkdir, stat, writeFile } from 'node:fs/promises'
+import { resolve, dirname, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
+import sharp from 'sharp'
+
+// Deterministic, one-way migration. Only writes generated assets in this app.
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const source = resolve(root, '../especial-titicaca')
+const records = []
+const output = async (name) => {
+  const path = resolve(root, 'public', name)
+  await mkdir(dirname(path), { recursive: true })
+  return path
+}
+const record = async (path, origin, treatment) => {
+  records.push({ file: relative(root, path).replaceAll('\\', '/'), origin, treatment, bytes: (await stat(path)).size })
+}
+const image = async (origin, name, width, { trim = false } = {}) => {
+  const path = await output(name)
+  const input = sharp(resolve(source, origin))
+  if (trim) input.trim()
+  await input.resize({ width, withoutEnlargement: true }).webp({ quality: 86 })
+    .withXmp(`<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/" dc:source="especial-titicaca/${origin}"/></rdf:RDF></x:xmpmeta>`)
+    .toFile(path)
+  await record(path, origin, `WebP, ancho máximo ${width}px${trim ? ', sin márgenes transparentes' : ''}`)
+}
+
+for (const font of ['Citizen.ttf', 'elza-regular.otf']) {
+  const path = await output(`fonts/${font}`)
+  await copyFile(resolve(source, 'public/fonts', font), path)
+  await record(path, `public/fonts/${font}`, 'Copia sin cambios')
+}
+
+const bands = [2, 3, 4].map((n) => `src/features/01-Header/assets/cover/band-0${n}.webp`)
+const composed = await sharp({ create: { width: 2048, height: 2592, channels: 3, background: '#344a55' } })
+  .composite(bands.map((band, i) => ({ input: resolve(source, band), top: i * 864, left: 0 })))
+  .png().toBuffer()
+for (const width of [960, 1920]) {
+  const path = await output(`media/portada/descenso-${width}.webp`)
+  await sharp(composed).resize({ width }).webp({ quality: 88 }).toFile(path)
+  await record(path, bands, 'Unión vertical de bandas originales 02–04, sin alterar la ilustración')
+}
+
+for (let n = 1; n <= 4; n++) {
+  const origin = `src/features/02-Juliaca/assets/galeria_0${n}.webp`
+  for (const width of [720, 1440]) await image(origin, `media/juliaca/galeria-${n}-${width}.webp`, width)
+}
+await image('public/mapa_titicaca.png', 'media/mapas/metales.webp', 1920)
+await image('public/mapa_titicaca_mobile.png', 'media/mapas/metales-mobile.webp', 824)
+for (let n = 1; n <= 8; n++) {
+  await image(`public/images/cuencas${n}.png`, `media/mapas/vertimientos-${n}.webp`, 1920)
+  await image(`public/images/cuencasmobil${n}.png`, `media/mapas/vertimientos-${n}-mobile.webp`, 824)
+}
+
+for (const [file, name] of [['SUCHE', 'suche'], ['BOGA', 'boga'], ['Orestia-cuvieri', 'umanto']]) {
+  for (const width of [480, 960]) await image(`src/features/04-FloraFauna/assets/${file}.webp`, `media/ecosistema/${name}-${width}.webp`, width, { trim: true })
+}
+for (const icon of ['pescado', 'pato']) {
+  const origin = `src/features/04-FloraFauna/assets/${icon}.png`
+  const path = await output(`media/ecosistema/${icon}.png`)
+  await copyFile(resolve(source, origin), path)
+  await record(path, origin, 'Copia sin cambios')
+}
+
+for (let n = 1; n <= 3; n++) {
+  for (const [variant, device, width] of [['com', 'desktop', 1280], ['mob', 'mobile', 720]]) {
+    const origin = `src/features/02-Juliaca/assets/videos/juliaca_bg_${variant}_0${n}.mp4`
+    const input = resolve(source, origin)
+    const path = await output(`media/juliaca/coata-${n}-${device}.mp4`)
+    const metadata = JSON.parse(execFileSync('ffprobe', ['-v', 'quiet', '-show_format', '-show_streams', '-of', 'json', input], { encoding: 'utf8' }))
+    console.log(`${origin}: ${(Number(metadata.format.size) / 1048576).toFixed(1)} MB, ${Number(metadata.format.duration).toFixed(1)} s`)
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', input, '-an', '-vf', `scale=${width}:-2`, '-c:v', 'libx264', '-preset', 'fast', '-crf', '25', '-g', '12', '-keyint_min', '12', '-sc_threshold', '0', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path], { timeout: 240000 })
+    await record(path, origin, 'H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración')
+    const poster = await output(`media/juliaca/coata-${n}-${device}.webp`)
+    const buffer = execFileSync('ffmpeg', ['-v', 'error', '-ss', '0.5', '-i', input, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], { maxBuffer: 20 * 1024 * 1024 })
+    await sharp(buffer).resize({ width }).webp({ quality: 84 }).toFile(poster)
+    await record(poster, origin, 'Póster extraído en 0,5 s')
+  }
+}
+await mkdir(resolve(root, 'docs'), { recursive: true })
+await writeFile(resolve(root, 'docs/media-manifest.json'), JSON.stringify(records, null, 2) + '\n')
+console.log(`Preparados ${records.length} recursos: ${(records.reduce((sum, asset) => sum + asset.bytes, 0) / 1048576).toFixed(1)} MB. Procedencia: docs/media-manifest.json`)
