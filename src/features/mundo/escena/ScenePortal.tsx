@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react'
 import type { ReactNode, RefObject } from 'react'
 import { useMediaQuery } from '../../../core/accessibility/useMediaQuery'
 import { useMediaProximity } from '../../../core/media/useMediaProximity'
-import { isSoftwareRenderer } from '../world-progress'
+import { isSoftwareRenderer, useScenesPaused } from '../world-progress'
 
 /** What a chapter hands to the window its 3D scene shows through. */
 export interface PortalProps {
@@ -29,7 +29,8 @@ export function ScenePortal({ scene, description, children }: Props) {
   const { near, visible } = useMediaProximity(scene, { release: true })
   const compact = useMediaQuery('(max-width: 767px)')
   const [software] = useState(isSoftwareRenderer)
+  const paused = useScenesPaused()
   return <div className="street-portal" role="img" aria-label={description}>
-    {near && <Suspense fallback={null}>{children({ active: visible, compact, lite: compact || software })}</Suspense>}
+    {near && <Suspense fallback={null}>{children({ active: visible && !paused, compact, lite: compact || software })}</Suspense>}
   </div>
 }

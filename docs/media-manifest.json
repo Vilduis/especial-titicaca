@@ -488,6 +488,90 @@
     "bytes": 26664
   },
   {
+    "file": "public/media/capachica/salud/mapa-seleccion.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/mapa-seleccion-puno.png",
+    "treatment": "WebP sin pérdida, tamaño original",
+    "bytes": 32260
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-huancane.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-huancane.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 20086
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-azangaro.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-azarango.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 26546
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-carabaya.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-carabaya.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 20140
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-chucuito.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-chucuito.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 24224
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-el-collao.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-collao.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 26316
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-lampa.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-lampa.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 21516
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-melgar.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-melgar.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 17848
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-moho.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-moho.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 12726
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-puno.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-puno.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 27996
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-san-antonio-de-putina.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-sanantonio.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 16866
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-sandia.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-sandia.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 18016
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-san-roman.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-sanroman.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 21456
+  },
+  {
+    "file": "public/media/capachica/salud/provincia-yunguyo.webp",
+    "origin": "src/assets/images/Capachica/TriangulacionSection/maps/maps-zoom/mapa-yunguyo.png",
+    "treatment": "WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie",
+    "bytes": 13516
+  },
+  {
     "file": "public/media/creditos/logo-mesa.webp",
     "origin": "src/features/07-Footer/assets/logo-mesa.png",
     "treatment": "WebP, ancho máximo 640px",

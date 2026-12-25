@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useMediaQuery } from '../../core/accessibility/useMediaQuery'
 import { completeTask, trackTask } from '../../core/loading/loading-progress'
-import { isSoftwareRenderer, setWorldReady, useWorldCovered, useWorldEnabled, useWorldReady } from './world-progress'
+import { isSoftwareRenderer, setWorldReady, useScenesPaused, useWorldCovered, useWorldEnabled, useWorldReady } from './world-progress'
 import type { BasinMarker } from './world.config'
 
 // three.js stays out of the main bundle; the cover illustration covers the wait.
@@ -19,6 +19,7 @@ export function WorldLayer({ basinMarkers }: { basinMarkers: readonly BasinMarke
   const [software] = useState(isSoftwareRenderer)
   const ready = useWorldReady()
   const covered = useWorldCovered()
+  const paused = useScenesPaused()
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export function WorldLayer({ basinMarkers }: { basinMarkers: readonly BasinMarke
   if (!enabled) return null
   return <div className={`world-layer${ready ? ' is-ready' : ''}${visible ? '' : ' is-idle'}`} aria-hidden="true">
     <Suspense fallback={null}>
-      <TiticacaWorld active={visible && !covered} compact={compact} lite={compact || software} basinMarkers={basinMarkers} onReady={() => { setWorldReady(true); completeTask('firstFrame') }} />
+      <TiticacaWorld active={visible && !covered && !paused} compact={compact} lite={compact || software} basinMarkers={basinMarkers} onReady={() => { setWorldReady(true); completeTask('firstFrame') }} />
     </Suspense>
   </div>
 }

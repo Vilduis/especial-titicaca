@@ -48,8 +48,8 @@ export function trackChapter(trigger: Element, chapter: WorldChapter, onClaim?: 
   return () => { worldFrame.entries[chapter] = 0 }
 }
 
-// Only "ready" (the cover illustration fades out) and "covered" (the world stops
-// drawing) re-render React.
+// Only "ready" (the cover illustration fades out), "covered" (the world stops
+// drawing) and "paused" (every scene does) re-render React.
 let ready = false
 const listeners = new Set<() => void>()
 export function setWorldReady(value: boolean) {
@@ -73,6 +73,15 @@ export function setWorldCovered(id: string, value: boolean) {
   listeners.forEach((listener) => listener())
 }
 export const useWorldCovered = () => useSyncExternalStore(subscribe, () => covers.size > 0, () => false)
+
+// A modal view over the whole page: every 3D scene waits behind it.
+let paused = false
+export function setScenesPaused(value: boolean) {
+  if (paused === value) return
+  paused = value
+  listeners.forEach((listener) => listener())
+}
+export const useScenesPaused = () => useSyncExternalStore(subscribe, () => paused, () => false)
 
 /**
  * True when WebGL runs on the CPU (SwiftShader, llvmpipe, Basic Render Driver):

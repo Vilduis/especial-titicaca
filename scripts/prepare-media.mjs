@@ -154,6 +154,49 @@ for (const [file, name] of [['campesino-new', 'arturo'], ['maps/mapa-inicio', 'm
   await record(path, origin, 'WebP sin pérdida, tamaño original')
 }
 
+// The map of the provinces and each one's own map, on one 1920×1080 canvas so
+// that the markers line up (the narrower originals are centred, as with "contain").
+const maps = 'src/assets/images/Capachica/TriangulacionSection/maps'
+{
+  const origin = `${maps}/mapa-seleccion-puno.png`
+  const path = await output('media/capachica/salud/mapa-seleccion.webp')
+  await sharp(resolve(source, origin)).webp({ lossless: true }).toFile(path)
+  await record(path, origin, 'WebP sin pérdida, tamaño original')
+}
+// Each map has a faint sentence drawn at its foot, now set as real text. `left`
+// is where it starts on the canvas; `width`, how far it runs.
+const canvas = { width: 1920, height: 1080 }
+// Where the sentence sits at the same spot, its pixels are read off Huancané's
+// (flat water behind it), so that fine borders under the other ones survive.
+let sentence
+for (const [file, id, left, width = 520] of [
+  ['huancane', 'huancane', 700], ['azarango', 'azangaro', 623], ['carabaya', 'carabaya', 634], ['chucuito', 'chucuito', 799, 322],
+  ['collao', 'el-collao', 700], ['lampa', 'lampa', 495], ['melgar', 'melgar', 413], ['moho', 'moho', 700], ['puno', 'puno', 700],
+  ['sanantonio', 'san-antonio-de-putina', 750], ['sandia', 'sandia', 997], ['sanroman', 'san-roman', 700], ['yunguyo', 'yunguyo', 700],
+]) {
+  const origin = `${maps}/maps-zoom/mapa-${file}.png`
+  const background = '#151b1b'
+  const flat = await sharp(resolve(source, origin)).resize({ ...canvas, fit: 'contain', background }).flatten({ background }).raw().toBuffer()
+  // A greyscale opening takes away the thin pale strokes and leaves the fills and dark borders.
+  const patch = Buffer.from(flat)
+  const spread = (from, pick) => {
+    const to = Buffer.from(from)
+    for (let y = 1026; y < 1074; y++) for (let x = left - 8; x < left + width + 8; x++) for (let c = 0; c < 3; c++) {
+      let value = from[(y * canvas.width + x) * 3 + c]
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) value = pick(value, from[((y + dy) * canvas.width + x + dx) * 3 + c])
+      to[(y * canvas.width + x) * 3 + c] = value
+    }
+    return to
+  }
+  const opened = spread(spread(flat, Math.min), Math.max)
+  for (let y = 1034; y < 1066; y++) opened.copy(patch, (y * canvas.width + left) * 3, (y * canvas.width + left) * 3, (y * canvas.width + left + width) * 3)
+  if (id === 'huancane') sentence = flat.map((value, i) => Math.abs(value - opened[i]) > 2 ? 1 : 0)
+  else if (id === 'el-collao') for (let i = 0; i < patch.length; i++) if (!sentence[i]) patch[i] = flat[i]
+  const path = await output(`media/capachica/salud/provincia-${id}.webp`)
+  await sharp(patch, { raw: { ...canvas, channels: 3 } }).webp({ lossless: true }).toFile(path)
+  await record(path, origin, 'WebP sin pérdida en lienzo de 1920×1080 sobre el fondo del mapa, sin la frase dibujada al pie')
+}
+
 await image('src/features/07-Footer/assets/logo-mesa.png', 'media/creditos/logo-mesa.webp', 640)
 
 await mkdir(resolve(root, 'docs'), { recursive: true })

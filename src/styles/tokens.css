@@ -32,5 +32,8 @@
   --color-voice-victor: #1A3932;
   --color-voice-feliciana: #8AB1BD;
   --color-jade: #13A383;
+  --color-critical: #C03583;
+  --color-safe: #F4F4F4;
+  --color-lake: #546771;
   --page-gutter: clamp(1.25rem, 6vw, 7rem);
 }
