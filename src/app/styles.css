@@ -1,0 +1,11 @@
+/* Order matters: for example, mundo overrides scene.css. */
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+@import '../styles/globals.css';
+@import '../components/narrative/scene.css';
+@import '../features/mundo/mundo.css';
+@import '../features/portada/portada.css';
+@import '../features/juliaca/juliaca.css';
+@import '../features/mapa-titicaca/mapa-titicaca.css';
+@import '../features/ecosistema/ecosistema.css';
+@import '../features/carga/carga.css';

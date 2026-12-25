@@ -1,0 +1,104 @@
+/* Cartography keeps the original map geometry and separates data from artwork. */
+.metals-section, .discharges-section { background: var(--color-map); padding-block: clamp(5rem, 9vw, 9rem); }
+.map-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin-bottom: 3rem; }
+.basin-selector { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.basin-selector button { min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--color-line); border-radius: 2px; font-size: .87rem; }
+.basin-selector button:hover { background: #263638; }
+.basin-selector [aria-pressed="true"] { color: var(--color-ink); background: var(--color-mist); border-color: var(--color-mist); }
+.basin-selector [aria-pressed="true"]:hover { background: var(--color-mist); }
+.basin-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr); gap: 4rem; align-items: center; }
+.basin-map { position: relative; overflow: hidden; aspect-ratio: 7/6; grid-column: 1; grid-row: 1; }
+.basin-detail { grid-column: 2; grid-row: 1; }
+.basin-map > img { width: 152.381%; max-width: none; height: 100%; }
+.basin-markers { position: absolute; inset: 0; }
+.basin-marker { position: absolute; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; transform: translate(-50%, -50%); color: var(--level-color); }
+.basin-marker > i { display: block; width: 9px; height: 9px; background: currentColor; border: 1px solid var(--color-map); border-radius: 50%; }
+.basin-marker > span { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); color: var(--color-text); background: var(--color-map); font-size: .72rem; padding: .2rem .5rem; opacity: 0; white-space: nowrap; }
+.basin-marker.is-selected { width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%; z-index: 1; }
+.basin-marker.is-selected > span { opacity: 1; top: 30px; }
+.lake-caption { position: absolute; top: 57%; left: 65%; font-size: .75rem; color: #f1f4f2; transform: rotate(35deg); }
+.basin-detail h3 { margin-top: .75rem; }
+.basin-value { font-size: clamp(1.3rem, 2vw, 1.6rem); margin-top: .75rem; font-variant-numeric: tabular-nums; }
+.basin-value strong { color: var(--level-color); }
+.basin-excess { font-size: .9rem; color: var(--color-muted); margin-top: .35rem; }
+.basin-excess strong { color: var(--color-text); }
+.basin-level { display: flex; align-items: center; gap: .7rem; font-size: .9rem; color: var(--color-muted); }
+.basin-level > span { width: 9px; height: 9px; border-radius: 50%; background: var(--level-color); }
+.map-legend-block { margin-top: 3rem; }
+.map-legend-block > p { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+.map-legend { margin: 0; padding: 0; display: flex; justify-content: flex-start; gap: 1rem 2rem; flex-wrap: wrap; list-style: none; }
+.map-legend li { display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--color-muted); }
+.map-legend li > span { width: 8px; height: 8px; border-radius: 50%; }
+.discharge-navigation { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid #3e5053; }
+.discharge-navigation a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; color: var(--color-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+.discharge-navigation a:hover { color: var(--color-text); border-color: currentColor; }
+.discharge-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; position: relative; }
+.discharge-art { position: sticky; top: 0; height: 100svh; align-self: start; display: flex; flex-direction: column; justify-content: center; }
+.discharge-crop { position: relative; overflow: hidden; width: 100%; aspect-ratio: 7/6; }
+.discharge-crop > img { position: absolute; top: 0; left: 0; width: 152.381%; max-width: none; height: 100%; opacity: 0; transition: opacity .4s; }
+.discharge-crop > img.is-active { opacity: 1; }
+.discharge-step { min-height: 92svh; display: flex; align-items: center; padding-block: 5rem; }
+.discharge-step-content { width: 100%; }
+.discharge-step h3 { margin-bottom: 1.4rem; }
+.discharge-total { font-size: 1rem; color: var(--color-muted); }
+.discharge-total strong { color: var(--color-text); }
+.discharge-breakdown { margin: 2rem 0 0; }
+.discharge-breakdown > div { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid #3e5053; padding-block: 1rem; }
+.discharge-breakdown dt { display: flex; align-items: center; gap: .65rem; font-size: .86rem; }
+.discharge-breakdown dt > span { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.discharge-breakdown dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.discharge-mobile-image { display: none; }
+
+[data-motion="reduced"] .discharge-art { display: none; }
+[data-motion="reduced"] .discharge-layout { display: block; }
+[data-motion="reduced"] .discharge-step { min-height: 0; padding-block: 4rem; border-bottom: 1px solid #3e5053; }
+[data-motion="reduced"] .discharge-step-content { max-width: 60rem; margin-inline: auto; }
+[data-motion="reduced"] .discharge-mobile-image { display: block; margin-top: 2rem; }
+
+.metals-world { background: none; padding-block: 0; }
+.metals-stage { position: relative; min-height: 100svh; display: flex; justify-content: flex-end; align-items: center; padding: 2rem var(--page-gutter); }
+.metals-stage.is-picking { cursor: pointer; }
+.world-panel { width: min(100%, 27rem); padding: 2rem; background: rgb(15 29 33 / 84%); backdrop-filter: blur(8px); border: 1px solid rgb(83 107 114 / 45%); cursor: auto; }
+.world-panel .map-heading { display: block; margin-bottom: 1.5rem; }
+.world-panel .map-heading h2 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.world-panel .basin-selector { gap: .4rem; margin-bottom: 1.25rem; }
+.world-panel .basin-selector button { padding: .5rem .75rem; font-size: .8rem; }
+.world-panel .map-legend-block { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #3e5053; }
+.world-panel .map-legend { gap: .6rem 1.2rem; }
+.discharges-world { background: none; padding-block: 0; }
+.discharge-world-step { min-height: 110svh; display: flex; justify-content: flex-end; align-items: center; padding: 2rem var(--page-gutter); }
+.discharge-world-step:first-child { min-height: 130svh; }
+.world-panel .discharge-breakdown { margin-top: 1.25rem; }
+.world-panel .discharge-breakdown > div { padding-block: .7rem; }
+
+@media (max-width: 767px) {
+  .metals-stage { align-items: flex-end; padding: 1rem .75rem .75rem; }
+  .world-panel { width: 100%; padding: 1.25rem; }
+  .discharge-world-step { align-items: flex-end; padding: 1rem .75rem 2rem; }
+  .world-panel .map-heading { margin-bottom: 1rem; }
+  .world-panel .map-heading h2 { font-size: 1.5rem; }
+  .world-panel .basin-selector { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; scrollbar-width: none; }
+  .world-panel .basin-selector button { flex: none; }
+  .world-panel .basin-detail { margin: 0; padding: 0; border: 0; }
+  .world-panel .basin-detail h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+}
+
+@media (max-width: 1000px) {
+  .basin-layout, .discharge-layout { gap: 2rem; }
+  .basin-layout { grid-template-columns: 1.3fr 1fr; }
+  .map-heading { gap: 2rem; }
+}
+
+@media (max-width: 767px) {
+  .map-heading { display: block; }
+  .basin-selector { gap: .5rem; margin-bottom: 1rem; }
+  .basin-selector button { font-size: .8rem; padding-inline: .85rem; }
+  .basin-layout { display: block; }
+  .basin-detail { margin-block: 2rem; padding-block: 1rem 2rem; border-bottom: 1px solid #3e5053; }
+  .discharge-art { display: none; }
+  .discharge-layout { display: block; }
+  .discharge-step { min-height: 0; border-bottom: 1px solid #3e5053; padding-block: 3rem; }
+  .discharge-mobile-image { display: block; margin-top: 2rem; aspect-ratio: 412/917; }
+  .discharge-mobile-image img { width: 100%; height: 100%; object-fit: contain; }
+  .discharge-navigation { gap: .3rem 1.2rem; }
+}

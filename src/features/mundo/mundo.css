@@ -1,0 +1,36 @@
+/* One fixed world behind the page; transparent chapters are windows onto it. */
+.world-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; background: linear-gradient(180deg, #1c313b 0%, #3f5b64 45%, #6d878e 70%); }
+.world-layer.is-ready { opacity: 1; }
+.world-layer.is-idle { visibility: hidden; }
+
+.scroll-scene-world { background: none; }
+.world-portal { position: absolute; inset: 0; }
+.street-portal { position: absolute; inset: 0; background: linear-gradient(180deg, #3d7fc4 0%, #9fc3dc 45%, #d6e6ef 62%, #8a8656 63%); }
+/* The 3D street needs room: each step holds a long stretch of camera travel. */
+.scroll-scene-world .scene-step { min-height: 210svh; }
+.scroll-scene-world .scene-step:only-child { min-height: 440svh; }
+
+.scroll-scene-world .scene-shade { background: linear-gradient(90deg, transparent 30%, rgb(9 22 28 / 45%) 55%, rgb(9 22 28 / 85%)); }
+.scroll-scene-world .scene-copy { text-shadow: 0 1px 18px rgb(8 20 26 / 60%); }
+
+.world-labels { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.world-label-anchor { position: absolute; top: 0; left: 0; visibility: hidden; will-change: transform, opacity; }
+.world-label { position: relative; transform: translate(-50%, calc(-100% - 5px)); display: flex; flex-direction: column; align-items: center; color: #fff; font-family: var(--font-body); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 6px rgb(0 0 0 / 70%); }
+.world-label::after { content: ''; width: 1px; height: 2.4rem; margin-top: .45rem; background: linear-gradient(rgb(255 255 255 / 85%), rgb(255 255 255 / 35%)); }
+.world-label::before { content: ''; position: absolute; bottom: -4px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 22%); }
+.world-label-river { color: #f0c979; font-style: italic; letter-spacing: .08em; text-transform: none; font-size: .9rem; }
+.world-label-river::after, .world-label-river::before { display: none; }
+.world-label-basin::before { background: var(--label-color, #fff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--label-color, #fff) 30%, transparent); }
+.world-label-basin::after { height: 1.8rem; }
+.world-label, .world-label::before { transition: font-size .3s, width .3s, height .3s; }
+.is-focus .world-label { font-size: .9rem; }
+.is-focus .world-label-basin::before { width: 11px; height: 11px; bottom: -6px; }
+.is-focus .world-label-basin::after { height: 3rem; }
+
+@media (max-width: 767px) {
+  .world-label { font-size: .62rem; }
+  .scroll-scene-world .scene-shade { background: linear-gradient(180deg, rgb(12 28 36 / 30%), transparent 30%, transparent 55%, rgb(12 28 36 / 60%)); }
+  .scroll-scene-world .scene-step { align-items: flex-end; padding: 1rem .75rem 2rem; }
+  .scroll-scene-world .scene-step:only-child { align-items: center; }
+  .scroll-scene-world .scene-copy { padding: 1.25rem 1.25rem 1.5rem; background: rgb(14 30 38 / 80%); backdrop-filter: blur(6px); text-shadow: none; }
+}

@@ -1,0 +1,33 @@
+/* Shared scene: the document owns its height; there are no nested pins. */
+.scroll-scene { position: relative; background: var(--color-deep); }
+.scene-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.scene-media, .scene-media picture, .scene-poster, .scene-video, .scene-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-poster, .scene-video { object-fit: cover; }
+.scene-video { opacity: 0; }
+.scene-video.is-ready { opacity: 1; }
+.scene-shade { background: linear-gradient(90deg, rgb(9 22 28 / 10%), rgb(9 22 28 / 38%) 35%, rgb(9 22 28 / 88%)); pointer-events: none; }
+.scene-steps { position: relative; margin-top: -100svh; }
+.scene-step { min-height: 120svh; display: flex; align-items: center; justify-content: flex-end; padding: 8rem var(--page-gutter); }
+.scene-step:only-child { min-height: 170svh; }
+.scene-copy { width: min(100%, 40rem); }
+.scene-copy h2 { margin-bottom: 2rem; font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
+.scene-copy .reading-copy { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.7; text-wrap: pretty; }
+
+/* Reduced motion is an actual linear reading layout, not a frozen long scene. */
+[data-motion="reduced"] .scene-stage { position: relative; height: 50svh; }
+[data-motion="reduced"] .scene-shade { display: none; }
+[data-motion="reduced"] .scene-steps { margin-top: 0; }
+[data-motion="reduced"] .scene-step { min-height: 0; padding-block: 4rem; justify-content: center; }
+[data-motion="reduced"] .scene-copy { width: min(100%, 48rem); }
+
+@media (max-width: 1000px) {
+  .scene-copy { width: min(100%, 36rem); }
+}
+
+@media (max-width: 767px) {
+  .scene-shade { background: rgb(9 22 28 / 70%); }
+  .scene-copy h2 { font-size: clamp(2rem, 8vw, 3.4rem); margin-bottom: 1.5rem; }
+  .scene-copy .reading-copy { font-size: 1.16rem; line-height: 1.75; }
+  .scene-step { min-height: 115svh; padding-block: 6rem; }
+  .scene-step:only-child { min-height: 155svh; }
+}

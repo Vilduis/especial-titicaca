@@ -42,7 +42,7 @@ src/components/                 Controles y estructuras compartidas
 src/features/portada/            Portada e introducción documental
 src/features/juliaca/            Contenido, escenas y archivo
 src/features/mapa-titicaca/      Cartografía y datos
-src/styles/                     Tokens y estilos responsive
+src/styles/                     Tokens, base y estilos compartidos; cada feature tiene su CSS
 public/media/                   Medios optimizados por capítulo
 docs/media-manifest.json         Procedencia, tratamiento y peso de cada recurso
 tests/e2e/                      Pruebas de recorrido y estados críticos

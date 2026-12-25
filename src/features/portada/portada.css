@@ -1,0 +1,80 @@
+/* The original landscape descends beneath real, selectable reading content. */
+.cover { position: relative; background: #344a55; }
+.cover-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.cover-landscape { width: 100%; height: max(190svh, 126.56vw); max-width: none; object-fit: cover; object-position: center top; will-change: transform; }
+.cover-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(12 28 36 / 12%), rgb(12 28 36 / 28%) 50%, rgb(12 28 36 / 74%)); }
+.cover-content { position: relative; margin-top: -100svh; }
+.cover-opening { min-height: 100svh; position: relative; display: flex; align-items: center; padding: 8rem var(--page-gutter); }
+.cover-title-block { margin-top: -2svh; }
+.cover h1 { font-size: clamp(3.8rem, 7.5vw, 6rem); text-transform: uppercase; line-height: 1.03; letter-spacing: -.035em; }
+.cover-subtitle { max-width: 28rem; font-size: clamp(1.1rem, 1.8vw, 1.5rem); margin-top: 1.5rem; line-height: 1.5; }
+.cover-begin { position: absolute; bottom: 3rem; left: var(--page-gutter); display: flex; align-items: center; gap: 1.3rem; font-size: .8rem; text-decoration: none; min-height: 44px; }
+.cover-begin svg { transition: transform .25s; }
+.cover-begin:hover svg { transform: translateY(5px); }
+.cover-location { position: absolute; right: var(--page-gutter); bottom: 3.65rem; font-size: .75rem; color: var(--color-muted); }
+.cover-passage { min-height: 110svh; display: grid; place-items: center; padding: 8rem var(--page-gutter); }
+.cover-passage > * { width: min(100%, 46rem); }
+.cover-passage p { font-size: clamp(1.25rem, 2.3vw, 1.85rem); line-height: 1.65; text-wrap: pretty; }
+.cover-passage p + p { margin-top: 1.8em; }
+.cover-warning { font-family: var(--font-display); }
+.cover-passage-last { padding-bottom: 11rem; background: linear-gradient(transparent 60%, var(--color-deep)); }
+
+/* The documentary closes the cover's descent as a card, as in the original. */
+.cover-question h2 { max-width: 40rem; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.2; text-wrap: balance; }
+.documentary-preview { display: block; width: min(100%, 42rem); position: relative; margin-top: 2.5rem; overflow: hidden; text-align: left; border-radius: 1rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 15%), 0 20px 60px rgb(0 0 0 / 55%); }
+.documentary-preview::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(9 24 31 / 90%)); pointer-events: none; }
+.documentary-preview > img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.documentary-preview:hover > img { transform: scale(1.025); }
+.documentary-play { position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 1; display: flex; align-items: center; }
+.documentary-play > svg { box-sizing: content-box; border: 1px solid #d5e6e8; border-radius: 50%; padding: 1rem; }
+.documentary-photo-credit { position: absolute; right: 1.5rem; bottom: 2rem; font-size: .7rem; color: #d4dfe0; z-index: 1; }
+.documentary-dialog { width: min(70rem, calc(100% - 2rem)); max-height: calc(100svh - 2rem); margin: auto; padding: 0; border: 1px solid var(--color-line); color: var(--color-text); background: var(--color-deep); overflow: auto; }
+.documentary-dialog::backdrop { background: rgb(5 15 22 / 90%); }
+.dialog-content { padding: clamp(1rem, 3vw, 2rem); }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.dialog-heading h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.documentary-dialog iframe { width: 100%; aspect-ratio: 16/9; border: 0; background: #0b141b; }
+
+[data-motion="reduced"] .cover-stage { position: absolute; inset: 0 0 auto; height: 90svh; }
+[data-motion="reduced"] .cover-landscape { height: 100%; object-fit: cover; object-position: top; will-change: auto; }
+[data-motion="reduced"] .cover-content { margin-top: 0; }
+[data-motion="reduced"] .cover-opening { min-height: 90svh; }
+[data-motion="reduced"] .cover-passage { min-height: 0; padding-block: 4rem; background: var(--color-deep); }
+[data-motion="reduced"] .cover-passage-last { padding-bottom: 5rem; }
+
+[data-motion="reduced"] .documentary-preview:hover > img { transform: none; }
+
+.cover-world { background: none; }
+.cover-world .cover-landscape { transition: opacity 1.4s ease; }
+.cover-world .is-world-ready .cover-landscape { opacity: 0; }
+.cover-world .cover-shade { background: linear-gradient(90deg, rgb(12 28 36 / 62%), rgb(12 28 36 / 18%) 55%, transparent), linear-gradient(180deg, rgb(12 28 36 / 30%), transparent 25%, transparent 70%, rgb(12 28 36 / 55%)); pointer-events: none; }
+.cover-world .cover-passage { place-items: center start; }
+.cover-world .cover-passage p { text-shadow: 0 1px 20px rgb(8 20 26 / 75%); }
+
+.cover-world .cover-passage-last { background: none; }
+.cover-world .cover-question h2 { text-shadow: 0 1px 20px rgb(8 20 26 / 75%); }
+
+@media (max-width: 767px) {
+  .cover-world .cover-passage { place-items: end start; padding-bottom: 5rem; }
+  .cover-world .cover-passage > * { padding: 1.25rem 1.25rem 1.5rem; background: rgb(14 30 38 / 78%); backdrop-filter: blur(6px); }
+  .cover-world .cover-passage p { font-size: 1.08rem; text-shadow: none; }
+  .cover-world .cover-shade { background: linear-gradient(180deg, rgb(12 28 36 / 35%), transparent 30%, transparent 60%, rgb(12 28 36 / 55%)); }
+}
+
+@media (max-width: 767px) {
+  .cover-opening { padding-top: 7rem; }
+  .cover h1 { font-size: clamp(2.6rem, 10.2vw, 4.8rem); }
+  .cover-landscape { height: 210svh; }
+  .cover-title-block { margin-top: -7svh; }
+  .cover-subtitle { max-width: 18rem; font-size: 1.07rem; }
+  .cover-begin { bottom: 2rem; font-size: .75rem; }
+  .cover-location { bottom: 6rem; left: var(--page-gutter); right: auto; font-size: .65rem; }
+  .cover-passage { padding-block: 7rem; }
+  .cover-passage p { font-size: 1.2rem; line-height: 1.7; }
+  .cover-warning { font-size: 1.3rem !important; }
+  .cover-question h2 { font-size: 1.45rem; }
+  .documentary-preview { margin-top: 1.5rem; border-radius: .75rem; }
+  .documentary-play { left: 1rem; bottom: 1rem; }
+  .documentary-play > svg { padding: .75rem; }
+  .documentary-photo-credit { right: 1rem; bottom: 1.4rem; font-size: .62rem; }
+}
