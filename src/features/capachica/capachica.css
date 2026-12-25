@@ -1,6 +1,8 @@
 /* Shorter steps than the streets'; CapachicaChapter's timeline counts on this height. */
 #capachica.scroll-scene-world .scene-step { min-height: 130svh; }
 #capachica.scroll-scene-world .scene-step.scene-step-screen { min-height: 230svh; }
+/* A tail without text: the last step is read before the credits' veil reaches it. */
+#capachica.scroll-scene-world .scene-steps { padding-bottom: 60svh; }
 /* A bright sky and pale ground behind the text ask for a deeper shade. */
 @media (min-width: 768px) {
   #capachica.scroll-scene-world .scene-shade { background: linear-gradient(90deg, transparent 32%, rgb(9 22 28 / 62%) 52%, rgb(9 22 28 / 88%)); }

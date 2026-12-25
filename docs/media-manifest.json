@@ -486,5 +486,11 @@
     "origin": "src/assets/images/Capachica/TriangulacionSection/maps/mapa-ruta.png",
     "treatment": "WebP sin pérdida, tamaño original",
     "bytes": 26664
+  },
+  {
+    "file": "public/media/creditos/logo-mesa.webp",
+    "origin": "src/features/07-Footer/assets/logo-mesa.png",
+    "treatment": "WebP, ancho máximo 640px",
+    "bytes": 15358
   }
 ]

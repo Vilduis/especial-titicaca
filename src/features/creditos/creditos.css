@@ -1,6 +1,8 @@
 /* Lies over the end of the last scene, so the shore darkens into the credits
    instead of meeting them at an edge. */
 .credits-veil { position: absolute; inset: auto 0 100%; height: 75svh; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--color-deep) 45%, transparent) 45%, var(--color-deep)); }
+/* Phones set the text at the foot of its step, closer to the veil. */
+@media (max-width: 767px) { .credits-veil { height: 58svh; } }
 [data-motion="reduced"] .credits-veil { display: none; }
 
 /* Here, not in utilities: the global heading rule outranks them. */

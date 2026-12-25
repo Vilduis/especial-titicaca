@@ -154,6 +154,8 @@ for (const [file, name] of [['campesino-new', 'arturo'], ['maps/mapa-inicio', 'm
   await record(path, origin, 'WebP sin pérdida, tamaño original')
 }
 
+await image('src/features/07-Footer/assets/logo-mesa.png', 'media/creditos/logo-mesa.webp', 640)
+
 await mkdir(resolve(root, 'docs'), { recursive: true })
 await writeFile(resolve(root, 'docs/media-manifest.json'), JSON.stringify(records, null, 2) + '\n')
 console.log(`Preparados ${records.length} recursos: ${(records.reduce((sum, asset) => sum + asset.bytes, 0) / 1048576).toFixed(1)} MB. Procedencia: docs/media-manifest.json`)

@@ -491,3 +491,28 @@ test('un enlace directo a un paso abre su escena 3D sin tener que desplazar', as
     await expect(page.locator('#capachica .world-portal')).toHaveCSS('clip-path', 'none')
   }
 })
+
+test('la historia termina en los créditos: ocho áreas que se despliegan de una en una', async ({ page }) => {
+  await page.goto('/#capachica-promesas')
+  await opened(page)
+  // The credits follow the last step, and its text is clear of their veil while it is read.
+  const text = page.locator('#capachica-promesas .scene-copy')
+  await text.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  expect(await page.evaluate(() => document.querySelector('.credits-veil')!.getBoundingClientRect().top - document.querySelector('#capachica-promesas .scene-copy')!.getBoundingClientRect().bottom)).toBeGreaterThan(0)
+  const credits = page.locator('#creditos')
+  await credits.evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
+  await expect(credits.getByRole('heading', { level: 2 })).toHaveText('Créditos')
+  const areas = credits.locator('details')
+  await expect(areas).toHaveCount(8)
+  await areas.nth(0).locator('summary').click()
+  await expect(areas.nth(0).getByText('Mayté Ciriaco')).toBeVisible()
+  await areas.nth(5).locator('summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(areas.nth(5).getByText('Joselyn Gavancho')).toBeVisible()
+  await expect(areas.nth(0)).not.toHaveAttribute('open')
+  const logo = credits.getByRole('img')
+  await logo.scrollIntoViewIfNeeded()
+  await expect(logo).toHaveJSProperty('naturalWidth', 640)
+  await expect(credits).toContainText('· Lago Titicaca')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+})
