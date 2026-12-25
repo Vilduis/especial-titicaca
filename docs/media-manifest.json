@@ -372,5 +372,17 @@
     "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
     "treatment": "Fotograma 44, luz ×1,6, ancho 720px",
     "bytes": 63764
+  },
+  {
+    "file": "public/media/capachica/totora-sana.webp",
+    "origin": "src/features/05-Capachica/assets/totora-sana.png",
+    "treatment": "WebP en lienzo común de 468×1239 px, centrado por el bulbo",
+    "bytes": 65238
+  },
+  {
+    "file": "public/media/capachica/totora-enferma.webp",
+    "origin": "src/features/05-Capachica/assets/totora-podrida.png",
+    "treatment": "WebP en lienzo común de 468×1239 px, centrado por el bulbo",
+    "bytes": 51432
   }
 ]

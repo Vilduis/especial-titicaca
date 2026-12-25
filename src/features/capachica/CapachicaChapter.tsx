@@ -8,10 +8,10 @@ import { capachicaDescription, capachicaStills } from './capachica.scene'
 
 const scene = { id: 'capachica', label: 'Capachica', steps: capachicaSteps }
 
-// Step i is centred on screen at (135 + 130 i) / 1580 of the scroll (120svh of
-// lead, 130svh steps): the shot runs from the first centre to the last, so each
-// camera key meets its step.
-const timeline: WorldVideoTimeline = { flight: [0, 0.06], open: [0.04, 0.085], video: [135 / 1580, 1565 / 1580] }
+// The chapter scrolls 1810svh (120 of lead, eleven text steps of 130, the totora's
+// 230, less one screen): the flight and the opening take its first 135svh, and the
+// window is fully open as the first step is centred.
+const timeline: WorldVideoTimeline = { flight: [0, 95 / 1810], open: [63 / 1810, 135 / 1810], video: 'steps' }
 
 export function CapachicaChapter() {
   const world = useWorldEnabled()

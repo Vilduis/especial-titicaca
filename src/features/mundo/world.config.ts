@@ -80,8 +80,8 @@ export const flights: Record<FlightChapter, CameraStop[]> = {
   // From where the ecosystem chapter rests, north to the Capachica peninsula.
   capachica: [
     { eye: [-69.9, -15.835], eyeAltitude: 1100, look: [-70.0, -15.835] },
-    { eye: [-69.9, -15.79], eyeAltitude: 3600, look: [-69.87, -15.68] },
-    { eye: [-69.87, -15.72], eyeAltitude: 2600, look: [-69.83, -15.64] },
+    { eye: [-69.88, -15.84], eyeAltitude: 7000, look: [-69.85, -15.7] },
+    { eye: [-69.84, -15.82], eyeAltitude: 11000, look: [-69.82, -15.65] },
   ],
 }
 

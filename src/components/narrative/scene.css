@@ -12,6 +12,9 @@
 .scene-copy { width: min(100%, 40rem); }
 .scene-copy h2 { margin-bottom: 2rem; font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
 .scene-copy .reading-copy { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.7; text-wrap: pretty; }
+/* A full-screen step stays put while the reader uses it; its veil sits under every step's text. */
+.scroll-scene .scene-step.scene-step-screen { display: block; position: relative; min-height: 230svh; padding: 0; }
+.scene-steps:has(.scene-step-screen) { isolation: isolate; }
 
 /* Reduced motion is an actual linear reading layout, not a frozen long scene. */
 [data-motion="reduced"] .scene-stage { position: relative; height: 50svh; }
@@ -19,6 +22,7 @@
 [data-motion="reduced"] .scene-steps { margin-top: 0; }
 [data-motion="reduced"] .scene-step { min-height: 0; padding-block: 4rem; justify-content: center; }
 [data-motion="reduced"] .scene-copy { width: min(100%, 48rem); }
+[data-motion="reduced"] .scroll-scene .scene-step.scene-step-screen { min-height: 0; }
 
 @media (max-width: 1000px) {
   .scene-copy { width: min(100%, 36rem); }

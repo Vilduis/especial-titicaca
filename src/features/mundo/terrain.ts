@@ -54,10 +54,10 @@ export async function loadTerrain(lite: boolean): Promise<Terrain> {
     texture.anisotropy = lite ? 1 : 8
   }
 
-  const heights = new Uint16Array(buffer)
+  const heights = levelSpikes(meta, new Uint16Array(buffer))
   const lake = floodLake(meta, heights, [cellIndex(meta, LAKE_SEED)], LAKE_LEVEL + 1)
   // The finer source carries a few stray cells below the water surface.
-  const detailHeights = new Uint16Array(detailBuffer).map((h) => Math.max(h, LAKE_LEVEL))
+  const detailHeights = levelSpikes(detailMeta, new Uint16Array(detailBuffer).map((h) => Math.max(h, LAKE_LEVEL)))
   // Its lake grows from every cell the base grid already knows as lake, so bays
   // behind narrow straits are reached too.
   const seeds: number[] = []
@@ -71,6 +71,19 @@ export async function loadTerrain(lite: boolean): Promise<Terrain> {
     detail: { meta: detailMeta, heights: detailHeights, lake: detailLake, water: soften(detailMeta, detailLake) },
     imagery: { base: baseImage, detail: detailImage },
   }
+}
+
+// Both sources carry isolated cells far above everything around them, which
+// stand as black needles by the shore: they come down to their highest neighbour.
+const SPIKE = 150 // metres
+function levelSpikes({ width, height }: DemMeta, heights: Uint16Array) {
+  const levelled = heights.slice()
+  for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+    const i = y * width + x
+    const around = Math.max(heights[i - 1], heights[i + 1], ...heights.subarray(i - width - 1, i - width + 2), ...heights.subarray(i + width - 1, i + width + 2))
+    if (heights[i] - around > SPIKE) levelled[i] = around
+  }
+  return levelled
 }
 
 const cellOf = ({ width, height, bbox }: DemMeta, [lon, lat]: LonLat) => [

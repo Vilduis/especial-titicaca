@@ -103,6 +103,17 @@ for (const [name, clip, number] of [['totora', 1, 12], ['orilla', 2, 6], ['campe
     await record(path, capachica(clip), `Fotograma ${number}, luz ×1,6, ancho ${width}px`)
   }
 }
+// The healthy and the sick totora of the comparison, on one canvas size with the
+// bulb (x = 234 and 192 in the originals, both at the same height) on its centre,
+// so their stems meet at the seam.
+for (const [name, plant, left] of [['totora-sana', 'sana', 0], ['totora-enferma', 'podrida', 42]]) {
+  const origin = `src/features/05-Capachica/assets/totora-${plant}.png`
+  const path = await output(`media/capachica/${name}.webp`)
+  await sharp({ create: { width: 468, height: 1239, channels: 4, background: '#0000' } })
+    .composite([{ input: resolve(source, origin), left, top: 0 }])
+    .webp({ quality: 90, alphaQuality: 100 }).toFile(path)
+  await record(path, origin, 'WebP en lienzo común de 468×1239 px, centrado por el bulbo')
+}
 
 await mkdir(resolve(root, 'docs'), { recursive: true })
 await writeFile(resolve(root, 'docs/media-manifest.json'), JSON.stringify(records, null, 2) + '\n')

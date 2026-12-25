@@ -20,8 +20,10 @@ function hill(matrix: Matrix4, seed: number, around: number, up: number, tile: n
     const x = Math.cos(turn), z = Math.sin(turn)
     const spur = fbm(x * 2.4 + seed * 5.3, z * 2.4 + seed)
     const reach = out * (0.72 + spur * 0.62)
-    const relief = (fbm(x * out * 5 + seed, z * out * 5 - seed) - 0.5) * 0.42 * Math.min(1, out * 4)
-    return new Vector3(x * reach, Math.pow(1 - out, 1.2) * (0.85 + spur * 0.3) + relief * (1 - out * 0.7), z * reach).applyMatrix4(matrix)
+    const relief = (fbm(x * out * 5 + seed, z * out * 5 - seed) - 0.5) * 0.36 * Math.min(1, out * 4)
+    // Every sector meets at one summit height; spurs only tell further down.
+    const height = Math.pow(Math.cos((out * Math.PI) / 2), 1.3) * (1 + (spur - 0.5) * 0.35 * Math.min(1, out * 3))
+    return new Vector3(x * reach, height + relief * (1 - out * 0.7), z * reach).applyMatrix4(matrix)
   }
   const positions: number[] = []
   const uvs: number[] = []
@@ -60,7 +62,7 @@ export function buildShoreHills(lite: boolean) {
   const rand = random(59)
   const detail = lite ? 0.6 : 1
   const parts = Array.from({ length: 15 }, (_, i) => {
-    const matrix = place(-170 + i * 29 + rand() * 18, -3, -118 - rand() * 62, 44 + rand() * 34, 22 + rand() * 24, 40 + rand() * 20, rand() * 6.28)
+    const matrix = place(-170 + i * 29 + rand() * 18, -3, -118 - rand() * 62, 48 + rand() * 36, 20 + rand() * 22, 40 + rand() * 20, rand() * 6.28)
     return hill(matrix, i + 1, Math.round(44 * detail), Math.round(16 * detail), 17)
   })
   for (const far of buildHills()) parts.push(hill(far.matrix, far.seed + 31, Math.round(36 * detail), Math.round(11 * detail), 90))

@@ -1,10 +1,21 @@
 import type { ReactNode } from 'react'
 
-export interface StoryStep {
+interface TextStep {
   id: string
   heading?: string
   content: ReactNode
+  screen?: never
 }
+
+/** A step that takes the whole screen with its own layout. */
+interface ScreenStep {
+  id: string
+  screen: ReactNode
+  heading?: never
+  content?: never
+}
+
+export type StoryStep = TextStep | ScreenStep
 
 export interface VideoAsset {
   desktop: string

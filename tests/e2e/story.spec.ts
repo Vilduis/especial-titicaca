@@ -186,7 +186,7 @@ test('los anchos de lectura no tienen desbordamiento horizontal', async ({ page 
   }
 })
 
-test('Capachica: la orilla se abre en 3D, sus doce pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
+test('Capachica: la orilla se abre en 3D, sus trece pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/#capachica')
@@ -197,11 +197,11 @@ test('Capachica: la orilla se abre en 3D, sus doce pasos siguen en orden y sin 3
   await expect(page.locator('#capachica .world-portal')).toHaveCSS('clip-path', 'none')
   const steps = page.locator('section[id^="capachica"] .scene-step')
   const texts = [
-    'Los totorales del lago se están reduciendo', 'aproximadamente 42 mil habitantes', 'Riesgos de salud en', 'Ciclo de contagio',
+    'Los totorales del lago se están reduciendo', 'EL DETERIORO DE LA TOTORA', 'aproximadamente 42 mil habitantes', 'Riesgos de salud en', 'Ciclo de contagio',
     'ceguera, lagrimeo, legañas', 'los pobladores sacrifican al animal', 'problemas gastrointestinales agudos', 'productores de Capachica',
     'enfermedades renales', 'reclamos de las comunidades', 'atención especializada', 'Promesas sin respuestas',
   ]
-  await expect(steps).toHaveCount(12)
+  await expect(steps).toHaveCount(13)
   await expect(steps).toContainText(texts)
   // Back at the start, every chapter scene has let go of its canvas: only the world's is left.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
@@ -217,5 +217,99 @@ test('Capachica: la orilla se abre en 3D, sus doce pasos siguen en orden y sin 3
     await expect(still).toBeVisible()
     await expect.poll(() => still.evaluate((element) => element instanceof HTMLImageElement && element.naturalWidth > 0)).toBe(true)
   }
+  expect(errors).toEqual([])
+})
+
+test('la comparación de la totora responde al puntero y al teclado, deja desplazar y en lectura simple lo muestra todo', async ({ page, isMobile }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/#capachica-totora')
+  await opened(page)
+  const step = page.locator('#capachica-totora')
+  const slider = step.getByRole('slider')
+  const healthy = step.locator('.totora-healthy-side li')
+  const sick = step.locator('.totora-sick-side li')
+  const plant = step.getByRole('img', { name: 'Totora sana completa' })
+  await expect(plant).toHaveJSProperty('naturalWidth', 468)
+  await expect(healthy).toHaveText(['Pequeñas flores', 'Tallos verdes, resistentes y flexibles', 'Raíces blancas o levemente café'])
+  await expect(sick).toHaveText(['Escasa presencia de flores', 'Tallos más oscuros, quebradizos o con manchas irregulares', 'Raíces y rizomas en tonos marrones o con mal olor'])
+
+  // Where the line rests (--totora-v) and which descriptions show for it.
+  const rests = async (side: -1 | 0 | 1) => {
+    await expect(slider).toHaveAttribute('aria-valuenow', String(side))
+    await expect(slider).toHaveAttribute('aria-valuetext', { [-1]: 'Totora enferma', 0: 'Mitad sana, mitad enferma', 1: 'Totora sana' }[side])
+    await expect.poll(() => step.locator('.totora').evaluate((element) => Number(element.style.getPropertyValue('--totora-v')))).toBe(side)
+    for (const card of await healthy.all()) await expect(card).toHaveCSS('opacity', side === 1 ? '1' : '0')
+    for (const card of await sick.all()) await expect(card).toHaveCSS('opacity', side === -1 ? '1' : '0')
+  }
+  // Drags the handle by a fraction of half the plant's width, one whole step.
+  const drag = async (steps: number) => {
+    const box = (await slider.boundingBox())!
+    const half = (await plant.boundingBox())!.width / 2
+    const y = box.y + box.height / 2
+    await page.mouse.move(box.x + box.width / 2, y)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width / 2 + half * steps, y, { steps: 6 })
+    await page.mouse.up()
+  }
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Mitad sana, mitad enferma')
+  await drag(0.5)
+  await rests(1)
+  await drag(-1.6)
+  await rests(-1)
+  await drag(0.95)
+  await rests(0)
+
+  await slider.focus()
+  for (const [key, side] of [['ArrowRight', 1], ['ArrowLeft', 0], ['ArrowLeft', -1], ['ArrowRight', 0], ['End', 1], ['Home', -1]] as const) {
+    await page.keyboard.press(key)
+    await rests(side)
+  }
+
+  const scrolled = () => page.evaluate(() => scrollY)
+  const before = await scrolled()
+  if (isMobile) {
+    // Real touches: sideways compares, upwards scrolls the page.
+    const touch = await page.context().newCDPSession(page)
+    const swipe = async (dx: number, dy: number) => {
+      const box = (await plant.boundingBox())!
+      const x = box.x + box.width / 2
+      const y = box.y + box.height * 0.6
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+      for (let i = 1; i <= 12; i++) await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * i / 12, y: y + dy * i / 12 }] })
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    await swipe(150, 0)
+    await rests(1)
+    expect(await scrolled()).toBe(before)
+    await swipe(0, -260)
+    await expect.poll(scrolled).toBeGreaterThan(before + 100)
+    await rests(1)
+  } else {
+    await plant.hover({ force: true })
+    await page.mouse.wheel(0, 500)
+    await expect.poll(scrolled).toBeGreaterThan(before + 300)
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.story-root')).toHaveAttribute('data-motion', 'reduced')
+  await step.scrollIntoViewIfNeeded()
+  for (const card of await step.locator('li').all()) await expect(card).toHaveCSS('opacity', '1')
+  const names = step.locator('p', { hasText: /^Totora (sana|enferma)$/ })
+  await expect(names).toHaveCount(2)
+  for (const name of await names.all()) await expect(name).toHaveCSS('opacity', '1')
+  // Nothing in the linear layout sits on top of anything else.
+  const overlaps = await step.evaluate((element) => {
+    const boxes = [...element.querySelectorAll('h2, li, p, img:first-of-type')].map((node) => ({ text: node.textContent, box: node.getBoundingClientRect() }))
+    return boxes.flatMap((a, i) => boxes.slice(i + 1)
+      .filter((b) => a.box.left < b.box.right - 1 && b.box.left < a.box.right - 1 && a.box.top < b.box.bottom - 1 && b.box.top < a.box.bottom - 1)
+      .map((b) => `${a.text} / ${b.text}`))
+  })
+  expect(overlaps).toEqual([])
+  await slider.focus()
+  await page.keyboard.press('End')
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Totora sana')
+  await expect(step.locator('.totora')).toHaveAttribute('style', /--totora-v: 1\.0000/)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   expect(errors).toEqual([])
 })

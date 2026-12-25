@@ -115,7 +115,7 @@ export function plantTotora(lite: boolean) {
   // Close to the reader as the reeds part.
   for (const [x, d] of [[-12.6, 6.6], [-4.4, 6.9], [-3.6, 6.2]]) add(x, d, 1)
   // At the water's edge beside the first sheep, which feeds among them.
-  for (const [x, d] of [[8.82, -0.55], [9.05, 0.15], [9.3, -0.95], [9.65, -0.1], [7.2, -1.6]]) add(x, d, 0.62, 0.5)
+  for (const [x, d] of [[8.72, -0.6], [9.05, 0.15], [9.3, -0.95], [9.65, -0.1], [7.2, -1.6]]) add(x, d, 0.62, 0.5)
   for (let i = 0; i < 60; i++) add(9 + rand() * 3.5, -0.5 + rand() * 1.9, 0.55 + rand() * 0.3, 0.6)
   for (let i = 0; i < 20; i++) add(4 + rand() * 2.4, 0.2 + rand() * 1.4, 0.55 + rand() * 0.3, 0.7)
   const scattered = lite ? 260 : 620

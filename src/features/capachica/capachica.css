@@ -1,8 +1,43 @@
 /* Shorter steps than the streets'; CapachicaChapter's timeline counts on this height. */
 #capachica.scroll-scene-world .scene-step { min-height: 130svh; }
+#capachica.scroll-scene-world .scene-step.scene-step-screen { min-height: 230svh; }
 /* A bright sky and pale ground behind the text ask for a deeper shade. */
 @media (min-width: 768px) {
   #capachica.scroll-scene-world .scene-shade { background: linear-gradient(90deg, transparent 32%, rgb(9 22 28 / 62%) 52%, rgb(9 22 28 / 88%)); }
 }
 /* In linear reading the stills keep their frame, so nobody is cropped. */
 [data-motion="reduced"] section[id^="capachica"] .scene-stage { height: auto; aspect-ratio: 16 / 9; }
+
+/* The totora comparison. Its veil hides the shore's own roots, with a pale pool of
+   light behind the plants so the almost black one still reads. */
+.totora-veil, .totora-veil > div { position: absolute; inset: 0; pointer-events: none; }
+.totora-veil { position: fixed; z-index: -1; }
+.totora-veil > div {
+  background:
+    radial-gradient(ellipse min(20rem, 60vw) var(--pool-height, 58%) at 50% var(--pool-middle, 52%), color-mix(in srgb, var(--color-accent) 78%, transparent), color-mix(in srgb, var(--color-accent) 40%, transparent) 55%, transparent),
+    color-mix(in srgb, var(--color-deep) 95%, transparent);
+}
+/* --totora-v runs from -1 (sick plant whole) to 1 (healthy plant whole). */
+/* On phones the hidden notes wait beyond the screen edge; clipping keeps them from widening the page. */
+.totora { --totora-v: 0; --totora-reach: 0; overflow-x: clip; }
+.totora-surface { touch-action: pan-y; cursor: grab; }
+.totora[data-dragging] .totora-surface { cursor: grabbing; }
+.totora-sway { transform-origin: bottom center; animation: totora-sway 5s ease-in-out infinite alternate; }
+.totora[data-dragging] .totora-sway { animation-play-state: paused; }
+@keyframes totora-sway { from { rotate: -.8deg; } to { rotate: .8deg; } }
+.totora-healthy { clip-path: inset(0 calc(50% - var(--totora-v) * 50%) 0 0); }
+.totora-sick { clip-path: inset(0 0 0 calc(50% + var(--totora-v) * 50%)); }
+.totora-seam { left: calc(50% + var(--totora-v) * 50%); }
+.totora-rest { opacity: clamp(0, 1 - var(--totora-reach) * 3.5, 1); }
+.totora-card { opacity: 0; transform: translateX(var(--totora-from)); transition: opacity .4s ease, transform .4s ease; }
+.totora-card:nth-child(2) { transition-delay: .1s; }
+.totora-card:nth-child(3) { transition-delay: .2s; }
+.totora[data-side="1"] .totora-healthy-side .totora-card, .totora[data-side="-1"] .totora-sick-side .totora-card { opacity: 1; transform: none; }
+
+/* Linear reading: everything at once, nothing sways or follows the scroll. */
+/* The pool ends inside the step, around the plant. */
+[data-motion="reduced"] .totora-veil { position: absolute; --pool-height: 46%; --pool-middle: 50%; }
+@media (max-width: 767px) { [data-motion="reduced"] .totora-veil { --pool-height: 27%; --pool-middle: 29%; } }
+[data-motion="reduced"] .totora-sway { animation: none; }
+[data-motion="reduced"] .totora-card { opacity: 1; transform: none; }
+[data-motion="reduced"] .totora-rest { opacity: 1; }

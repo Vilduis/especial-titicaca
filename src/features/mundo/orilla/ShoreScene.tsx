@@ -65,7 +65,8 @@ function Ranges({ lite }: { lite: boolean }) {
   useEffect(() => () => hills.dispose(), [hills])
   useEffect(() => () => grass.dispose(), [grass])
   return <mesh geometry={hills}>
-    <meshStandardMaterial map={grass} vertexColors flatShading roughness={1} />
+    {/* A little of their own light: slopes turned from the sun stay grass, not black. */}
+    <meshStandardMaterial map={grass} vertexColors flatShading roughness={1} emissiveMap={grass} emissive="#24230f" />
   </mesh>
 }
 

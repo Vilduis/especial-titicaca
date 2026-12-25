@@ -1,4 +1,5 @@
 import type { StoryStep } from '../../types/story'
+import { TotoraCompare } from './totora/TotoraCompare'
 
 const cycleStep = (letter: string, text: string) => <p className="flex items-start gap-4">
   <span className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full bg-(--color-cycle) font-citizen text-2xl leading-none">{letter}</span>
@@ -7,6 +8,7 @@ const cycleStep = (letter: string, text: string) => <p className="flex items-sta
 
 export const capachicaSteps: StoryStep[] = [
   { id: 'capachica-totorales', content: <p>Los <strong>totorales</strong> del lago se están reduciendo drásticamente. <strong>Esta planta es vital</strong> porque purifica el agua de forma natural y sostiene la economía de la zona (pesca, artesanía y forraje). Pobladores de <strong>Capachica</strong> reportan que las <strong>deformaciones</strong> en la planta han suspendido su uso tradicional para consumo alimenticio.</p> },
+  { id: 'capachica-totora', screen: <TotoraCompare /> },
   { id: 'capachica-poblacion', content: <p>La <strong>contaminación</strong> del lago Titicaca está afectando directamente la calidad de vida de aproximadamente <strong>42 mil habitantes</strong>, especialmente de quienes viven en las <strong>islas flotantes</strong> y en sus <strong>orillas</strong>. Estas comunidades dependen del lago para actividades esenciales <strong>como la pesca, el acceso al agua y el turismo.</strong></p> },
   { id: 'capachica-riesgos', heading: 'Riesgos de salud en\nlas zonas ribereñas', content: <p>La calidad del agua también tiene consecuencias sobre la salud de las comunidades. En las zonas cercanas a los ríos Coata, Ramis, Llallimayo y Suches se registra una alta incidencia de infecciones respiratorias, enfermedades digestivas asociadas a bacterias y parásitos, así como problemas de salud bucal</p> },
   { id: 'capachica-ciclo-a', heading: 'Ciclo de contagio', content: cycleStep('A', 'La oveja come las plantas de totora expuestas a aguas residuales de zonas afectadas') },

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { ComponentType } from 'react'
+import { StoryArticle } from '../../components/narrative/StoryArticle'
 import { gsap, useGSAP } from '../../core/scroll/gsap'
 import { setWorldCovered, trackChapter, useWorldReady, worldFrame } from './world-progress'
 import type { FlightChapter, PortalPoint } from './world.config'
@@ -12,13 +13,45 @@ type Range = readonly [from: number, to: number]
 export interface WorldVideoTimeline {
   flight: Range
   open: Range
-  video: Range
+  /** `'steps'` reads the shot from the steps themselves; see `stepKnots`. */
+  video: Range | 'steps'
   close?: Range
 }
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
 const within = (value: number, [from, to]: Range) => clamp((value - from) / (to - from))
 const smoothstep = (value: number) => value * value * (3 - 2 * value)
+
+type Knot = readonly [scroll: number, shot: number]
+
+/**
+ * Scroll → shot, measured on the laid out steps: the camera's k-th key meets the
+ * centre of the k-th text step, and a full-screen step holds the shot on the key
+ * before it until the step lets go of the screen.
+ */
+function stepKnots(section: HTMLElement): Knot[] {
+  const top = section.getBoundingClientRect().top
+  const travel = section.clientHeight - innerHeight
+  const steps = [...section.querySelectorAll('.scene-step')]
+  const last = steps.filter((step) => !step.classList.contains('scene-step-screen')).length - 1
+  let key = 0
+  let next = 0
+  return steps.map((step) => {
+    const box = step.getBoundingClientRect()
+    const screen = step.classList.contains('scene-step-screen')
+    if (!screen) key = next++
+    const spare = box.height - innerHeight
+    return [(box.top - top + (screen ? spare : spare / 2)) / travel, key / last]
+  })
+}
+
+function alongKnots(knots: Knot[], scroll: number) {
+  const after = knots.findIndex(([at]) => at >= scroll)
+  if (after <= 0) return knots.at(after)?.[1] ?? 0
+  const [from, start] = knots[after - 1]
+  const [to, end] = knots[after]
+  return start + (end - start) * within(scroll, [from, to])
+}
 
 interface Props {
   scene: Pick<SceneConfig, 'id' | 'label' | 'steps'>
@@ -56,15 +89,20 @@ export function WorldVideoScene({ scene, chapter, portal: Portal, description, l
     if (!section) return
     const release = trackChapter(section, chapter)
     const cursor = { value: 0 }
+    const { video } = timeline
+    let knots: Knot[] = []
     gsap.to(cursor, {
       value: 1,
       ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.35, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.35, invalidateOnRefresh: true,
+        onRefresh: () => { if (video === 'steps') knots = stepKnots(section) },
+      },
       onUpdate: () => {
         const p = cursor.value
         worldFrame.flights[chapter] = within(p, timeline.flight)
         reveal.current = smoothstep(within(p, timeline.open)) * (timeline.close ? 1 - smoothstep(within(p, timeline.close)) : 1)
-        sceneProgress.current = within(p, timeline.video)
+        sceneProgress.current = video === 'steps' ? alongKnots(knots, p) : within(p, video)
       },
     })
 
@@ -105,12 +143,7 @@ export function WorldVideoScene({ scene, chapter, portal: Portal, description, l
     </div>
     <div className="scene-steps">
       {lead && <div className="scene-lead" />}
-      {scene.steps.map((step) => <article className="scene-step" id={step.id} key={step.id} tabIndex={-1}>
-        <div className="scene-copy">
-          {step.heading && <h2>{step.heading}</h2>}
-          <div className="reading-copy">{step.content}</div>
-        </div>
-      </article>)}
+      {scene.steps.map((step) => <StoryArticle key={step.id} step={step} />)}
     </div>
   </section>
 }
