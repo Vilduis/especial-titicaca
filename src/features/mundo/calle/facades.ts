@@ -1,5 +1,6 @@
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
-import { random } from './street.config'
+import { canvas } from '../escena/atmosphere.config'
+import { random } from '../escena/random'
 
 // Facade tiles drawn once on canvases, after the buildings in the clips: white
 // blocks with teal windows, concrete frames filled with brick, wide glazing,
@@ -12,13 +13,6 @@ const PX = 128
 
 export type FacadeKind = 'teal' | 'brickFrame' | 'glass' | 'plaster' | 'rawBrick'
 export type StreetKind = 'doors' | 'shop'
-
-function canvas(width: number, height: number) {
-  const element = document.createElement('canvas')
-  element.width = width
-  element.height = height
-  return [element, element.getContext('2d')!] as const
-}
 
 function texture(element: HTMLCanvasElement, anisotropy: number) {
   const result = new CanvasTexture(element)
@@ -175,22 +169,4 @@ export function buildFacades(anisotropy: number) {
     side: texture(side(), anisotropy),
     roof: texture(roof(), anisotropy),
   }
-}
-
-/** Soft white blob for cloud sprites. */
-export function cloudTexture() {
-  const size = 256
-  const [element, g] = canvas(size, size)
-  const rand = random(97)
-  for (let i = 0; i < 22; i++) {
-    const x = size * (0.2 + rand() * 0.6), y = size * (0.35 + rand() * 0.35), r = size * (0.08 + rand() * 0.16)
-    const puff = g.createRadialGradient(x, y, 0, x, y, r)
-    puff.addColorStop(0, 'rgb(255 255 255 / 55%)')
-    puff.addColorStop(1, 'rgb(255 255 255 / 0%)')
-    g.fillStyle = puff
-    g.fillRect(x - r, y - r, r * 2, r * 2)
-  }
-  const result = new CanvasTexture(element)
-  result.colorSpace = SRGBColorSpace
-  return result
 }

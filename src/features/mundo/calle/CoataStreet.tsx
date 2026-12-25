@@ -1,13 +1,17 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment } from '@react-three/drei'
-import { BackSide, BoxGeometry, BufferAttribute, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DoubleSide, Fog, IcosahedronGeometry, MathUtils, MeshStandardMaterial, ShaderMaterial, Vector3 } from 'three'
-import type { BufferGeometry, DirectionalLight, InstancedMesh, Material, Matrix4 } from 'three'
-import { buildFacades, cloudTexture } from './facades'
-import { bottleGeometry, buildBridge, buildGround, buildHills, buildRubbish, buildStreets, buildTown, buildTufts, tuftGeometry } from './town'
+import { BoxGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, MeshStandardMaterial, Vector3 } from 'three'
+import type { Material } from 'three'
+import { Clouds, Hills, Sky, Sun } from '../escena/Atmosphere'
+import { Instanced } from '../escena/Instanced'
+import { tuftGeometry } from '../escena/instances'
+import { ShotCamera } from '../escena/ShotCamera'
+import { useMaterial } from '../escena/useMaterial'
+import { buildFacades } from './facades'
+import { bottleGeometry, buildBridge, buildGround, buildRubbish, buildStreets, buildTown, buildTufts } from './town'
 import type { BucketKey } from './town'
-import { WATER_LEVEL, noise, palette, random, streetShots } from './street.config'
+import { WATER_LEVEL, palette, streetShots } from './street.config'
 import type { StreetShot } from './street.config'
 
 interface Props {
@@ -20,9 +24,7 @@ interface Props {
   lite: boolean
 }
 
-const SUN = new Vector3(-0.5, 0.72, 0.48).normalize()
-const FOG_NEAR = 180
-const FOG_FAR = 1700
+const SUN_TARGET = new Vector3(0, 0, -40)
 
 /**
  * The scene of the original clips, in daylight and in real time: the camera
@@ -41,16 +43,9 @@ export default function CoataStreet({ shot, progress, active, compact, lite }: P
 }
 
 function Street({ shot, progress, compact, lite }: Omit<Props, 'active'>) {
-  const sky = useMemo(() => skyMaterial(), [])
   return <>
-    <color attach="background" args={[palette.skyHorizon]} />
-    <fog attach="fog" args={[palette.fog, FOG_NEAR, FOG_FAR]} />
-    <mesh material={sky} scale={2000} renderOrder={-1}><sphereGeometry args={[1, 32, 16]} /></mesh>
-    <Environment resolution={lite ? 64 : 128} frames={1}>
-      <mesh material={sky} scale={50}><sphereGeometry args={[1, 32, 16]} /></mesh>
-    </Environment>
-    <hemisphereLight args={['#cfe3f2', '#7a6a4c', 1.1]} />
-    <Sun lite={lite} />
+    <Sky lite={lite} />
+    <Sun lite={lite} target={SUN_TARGET} shadowExtent={150} />
     <Clouds />
     <Hills />
     <Ground lite={lite} />
@@ -60,105 +55,8 @@ function Street({ shot, progress, compact, lite }: Omit<Props, 'active'>) {
     <Bridge />
     <Tufts lite={lite} />
     <Rubbish lite={lite} />
-    <CameraRig shot={shot} progress={progress} compact={compact} />
+    <ShotCamera keys={streetShots[shot]} progress={progress} compact={compact} waterLevel={WATER_LEVEL} underwaterColor={palette.underwater} />
   </>
-}
-
-function skyMaterial() {
-  return new ShaderMaterial({
-    side: BackSide,
-    depthWrite: false,
-    fog: false,
-    uniforms: {
-      top: { value: new Color(palette.skyTop) },
-      horizon: { value: new Color(palette.skyHorizon) },
-      sun: { value: SUN },
-    },
-    vertexShader: /* glsl */ `
-      varying vec3 vDirection;
-      void main() {
-        vDirection = normalize(position);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform vec3 top;
-      uniform vec3 horizon;
-      uniform vec3 sun;
-      varying vec3 vDirection;
-      void main() {
-        float h = max(vDirection.y, 0.0);
-        vec3 color = mix(horizon, top, pow(h, 0.45));
-        float glow = max(dot(vDirection, sun), 0.0);
-        color += vec3(1.0, 0.95, 0.85) * (pow(glow, 900.0) * 6.0 + pow(glow, 12.0) * 0.18);
-        gl_FragColor = vec4(color, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  })
-}
-
-function Sun({ lite }: { lite: boolean }) {
-  const target = useMemo(() => new Vector3(0, 0, -40), [])
-  const light = useRef<DirectionalLight>(null)
-  useLayoutEffect(() => {
-    const sun = light.current
-    if (!sun) return
-    sun.target.position.copy(target)
-    sun.target.updateMatrixWorld()
-    sun.position.copy(target).addScaledVector(SUN, 260)
-    const camera = sun.shadow.camera
-    camera.left = -150; camera.right = 150; camera.top = 150; camera.bottom = -150
-    camera.near = 10; camera.far = 600
-    camera.updateProjectionMatrix()
-  }, [target])
-  return <directionalLight ref={light} intensity={3.1} color="#fff1dc" castShadow={!lite} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0003} shadow-normalBias={0.04} />
-}
-
-function Clouds() {
-  const texture = useMemo(() => cloudTexture(), [])
-  const clouds = useMemo(() => {
-    const rand = random(5)
-    return Array.from({ length: 22 }, () => {
-      const angle = rand() * Math.PI * 2
-      const distance = 500 + rand() * 900
-      const size = 220 + rand() * 360
-      return { position: [Math.cos(angle) * distance, 170 + rand() * 260, Math.sin(angle) * distance - 100] as const, scale: [size, size * 0.45, 1] as const, opacity: 0.6 + rand() * 0.4 }
-    })
-  }, [])
-  useEffect(() => () => texture.dispose(), [texture])
-  return <>{clouds.map((cloud, i) => <sprite key={i} position={cloud.position} scale={cloud.scale}>
-    <spriteMaterial map={texture} transparent opacity={cloud.opacity} depthWrite={false} fog={false} />
-  </sprite>)}</>
-}
-
-function hillGeometry(seed: number) {
-  const geometry = new ConeGeometry(1, 1, 11, 6)
-  geometry.translate(0, 0.5, 0)
-  const position = geometry.getAttribute('position')
-  const colors = new Float32Array(position.count * 3)
-  const green = new Color(palette.hill), rock = new Color(palette.hillRock), color = new Color()
-  for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i), y = position.getY(i), z = position.getZ(i)
-    if (y > 0.01 && y < 0.99) {
-      const n = noise(x * 2.3 + seed * 3.1, z * 2.3 + y * 4 + seed)
-      const push = 0.75 + n * 0.55
-      position.setXYZ(i, x * push, y * (0.9 + n * 0.25), z * push)
-    }
-    color.copy(green).lerp(rock, Math.min(1, Math.max(0, (y - 0.45) * 1.6)) * 0.8).multiplyScalar(0.85 + noise(x * 5 + seed, z * 5) * 0.3)
-    colors.set([color.r, color.g, color.b], i * 3)
-  }
-  geometry.setAttribute('color', new BufferAttribute(colors, 3))
-  geometry.computeVertexNormals()
-  return geometry
-}
-
-function Hills() {
-  const hills = useMemo(() => buildHills(), [])
-  const geometries = useMemo(() => [0, 1, 2, 3].map(hillGeometry), [])
-  useEffect(() => () => geometries.forEach((geometry) => geometry.dispose()), [geometries])
-  return <>{hills.map((hill, i) => <mesh key={i} geometry={geometries[hill.seed % geometries.length]} matrixAutoUpdate={false} matrix={hill.matrix}>
-    <meshStandardMaterial vertexColors flatShading roughness={1} />
-  </mesh>)}</>
 }
 
 function Ground({ lite }: { lite: boolean }) {
@@ -182,26 +80,6 @@ function Water() {
 }
 
 const unitBox = new BoxGeometry(1, 1, 1)
-
-function Instanced({ geometry, matrices, colors, material, castShadow, receiveShadow }: { geometry: BufferGeometry; matrices: Matrix4[]; colors?: Color[]; material: Material; castShadow?: boolean; receiveShadow?: boolean }) {
-  const mesh = useRef<InstancedMesh>(null)
-  useLayoutEffect(() => {
-    const instances = mesh.current
-    if (!instances) return
-    matrices.forEach((matrix, i) => instances.setMatrixAt(i, matrix))
-    colors?.forEach((color, i) => instances.setColorAt(i, color))
-    instances.instanceMatrix.needsUpdate = true
-    if (instances.instanceColor) instances.instanceColor.needsUpdate = true
-    instances.computeBoundingSphere()
-  }, [matrices, colors])
-  return <instancedMesh ref={mesh} args={[geometry, material, matrices.length]} castShadow={castShadow} receiveShadow={receiveShadow} frustumCulled={false} />
-}
-
-function useMaterial<T extends Material>(create: () => T) {
-  const [material] = useState(create)
-  useEffect(() => () => material.dispose(), [material])
-  return material
-}
 
 function Streets() {
   const streets = useMemo(() => buildStreets(), [])
@@ -281,60 +159,4 @@ function Rubbish({ lite }: { lite: boolean }) {
     <Instanced geometry={bottle} material={plastic} matrices={rubbish.bottles.matrices} colors={rubbish.bottles.colors} castShadow={!lite} />
     <Instanced geometry={bag} material={film} matrices={rubbish.bags.matrices} colors={rubbish.bags.colors} castShadow={!lite} />
   </>
-}
-
-const smoothstep = (t: number) => {
-  const x = MathUtils.clamp(t, 0, 1)
-  return x * x * (3 - 2 * x)
-}
-
-const eye = new Vector3()
-const look = new Vector3()
-const fogAir = new Color(palette.fog)
-const fogWater = new Color(palette.underwater)
-
-function CameraRig({ shot, progress, compact }: { shot: StreetShot; progress: RefObject<number>; compact: boolean }) {
-  const { camera, pointer, scene } = useThree()
-  const curves = useMemo(() => {
-    const keys = streetShots[shot]
-    return {
-      eye: new CatmullRomCurve3(keys.map((key) => new Vector3(...key.eye)), false, 'centripetal'),
-      look: new CatmullRomCurve3(keys.map((key) => new Vector3(...key.look)), false, 'centripetal'),
-    }
-  }, [shot])
-  const shown = useRef(progress.current ?? 0)
-  const pan = useRef({ x: 0, y: 0 })
-  useEffect(() => {
-    if (!(scene.fog instanceof Fog)) return
-    const fog = scene.fog
-    return () => { fog.color.copy(fogAir); fog.near = FOG_NEAR; fog.far = FOG_FAR }
-  }, [scene])
-
-  useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.1)
-    shown.current = MathUtils.damp(shown.current, progress.current ?? 0, 3, dt)
-    curves.eye.getPoint(shown.current, eye)
-    curves.look.getPoint(shown.current, look)
-    // Portrait screens are narrow: keep the camera closer to the river line.
-    if (compact) eye.x = MathUtils.lerp(eye.x, look.x, 0.45)
-    // Pointer and a slow sway keep the frame alive while the reader pauses.
-    pan.current.x = MathUtils.damp(pan.current.x, compact ? 0 : pointer.x, 2, dt)
-    pan.current.y = MathUtils.damp(pan.current.y, compact ? 0 : pointer.y, 2, dt)
-    const reach = MathUtils.clamp(eye.y / 30, 0.08, 1)
-    const time = state.clock.elapsedTime
-    eye.x += (pan.current.x * 2.2 + Math.sin(time * 0.23) * 0.4) * reach
-    eye.y += (pan.current.y * 1.1 + Math.sin(time * 0.17) * 0.2) * reach
-    camera.position.copy(eye)
-    camera.lookAt(look)
-
-    // Under the surface: the murky water closes the view.
-    const fog = state.scene.fog
-    if (fog instanceof Fog) {
-      const under = smoothstep((WATER_LEVEL + 0.02 - eye.y) / 0.12)
-      fog.color.copy(fogAir).lerp(fogWater, under)
-      fog.near = MathUtils.lerp(FOG_NEAR, 0, under)
-      fog.far = MathUtils.lerp(FOG_FAR, 7, under)
-    }
-  })
-  return null
 }

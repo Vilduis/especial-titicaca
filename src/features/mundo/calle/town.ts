@@ -1,6 +1,8 @@
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { BufferAttribute, BufferGeometry, Color, ConeGeometry, Float32BufferAttribute, LatheGeometry, Matrix4, Object3D, Quaternion, Vector2, Vector3, Euler } from 'three'
-import { BANK_ROAD, BRIDGE_Z, CHANNEL, CROSS_ROAD, WATER_LEVEL, channelX, groundHeight, noise, palette, random } from './street.config'
+import { BufferAttribute, BufferGeometry, Color, Float32BufferAttribute, LatheGeometry, Matrix4, Quaternion, Vector2, Vector3, Euler } from 'three'
+import { BANK_ROAD, BRIDGE_Z, CHANNEL, CROSS_ROAD, WATER_LEVEL, channelX, groundHeight, palette } from './street.config'
+import { place } from '../escena/instances'
+import type { Instances } from '../escena/instances'
+import { noise, random } from '../escena/random'
 import { FACADE_BAY, FLOOR } from './facades'
 import type { FacadeKind, StreetKind } from './facades'
 
@@ -55,16 +57,6 @@ class Buckets {
       return [key, geometry] as const
     }))
   }
-}
-
-interface Instances { matrices: Matrix4[]; colors: Color[] }
-const dummy = new Object3D()
-const place = (x: number, y: number, z: number, sx = 1, sy = 1, sz = sx, ry = 0) => {
-  dummy.position.set(x, y, z)
-  dummy.rotation.set(0, ry, 0)
-  dummy.scale.set(sx, sy, sz)
-  dummy.updateMatrix()
-  return dummy.matrix.clone()
 }
 
 // Mostly white blocks with teal windows, as in the clips, with Juliaca's brick among them.
@@ -229,20 +221,6 @@ export function buildTufts(lite: boolean) {
   return tufts
 }
 
-/** Ichu grass: a clump of thin leaning blades. */
-export function tuftGeometry() {
-  const rand = random(3)
-  const blades = Array.from({ length: 7 }, () => {
-    const blade = new ConeGeometry(0.035, 0.55 + rand() * 0.3, 3)
-    blade.translate(0, 0.3, 0)
-    blade.rotateZ((rand() - 0.5) * 0.9)
-    blade.rotateY(rand() * 6.28)
-    blade.translate((rand() - 0.5) * 0.18, 0, (rand() - 0.5) * 0.18)
-    return blade
-  })
-  return mergeGeometries(blades)
-}
-
 /** A PET bottle, 30 cm, as a lathe profile. */
 export function bottleGeometry() {
   const profile = [[0, 0], [0.042, 0], [0.047, 0.012], [0.047, 0.18], [0.04, 0.215], [0.018, 0.255], [0.015, 0.275], [0.017, 0.28], [0.017, 0.3], [0, 0.3]]
@@ -288,17 +266,4 @@ export function buildRubbish(lite: boolean) {
     else add(bags, BAG_COLORS, x, y, z, 0.6 + rand() * 0.9)
   }
   return { bottles, bags }
-}
-
-export function buildHills() {
-  const rand = random(41)
-  const hills: { matrix: Matrix4; seed: number }[] = []
-  for (let i = 0; i < 26; i++) {
-    const angle = (i / 26) * Math.PI * 2 + rand() * 0.2
-    const distance = 700 + rand() * 500
-    const height = 50 + rand() * 120
-    const radius = 160 + rand() * 200
-    hills.push({ matrix: place(Math.cos(angle) * distance, -4, Math.sin(angle) * distance - 80, radius, height, radius * (0.7 + rand() * 0.6), rand() * 6.28), seed: i })
-  }
-  return hills
 }
