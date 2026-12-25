@@ -7,6 +7,7 @@ import { useStoryScroll } from '../../core/scroll/scroll-context'
 import { trackChapter, useWorldEnabled, worldFrame } from '../mundo/world-progress'
 import { birds, ecosystemCopy, fishes } from './ecosistema.content'
 import type { Bird, Fish } from './ecosistema.content'
+import { SocialCarousel } from './SocialCarousel'
 
 /**
  * Altered ecosystem: the camera comes down to Puno bay and the reader dives with
@@ -98,6 +99,7 @@ export function EcosystemChapter() {
     <ol className="species-list" aria-label="Aves">
       {birds.map((bird) => <BirdItem key={bird.id} bird={bird} animated={!reducedMotion} />)}
     </ol>
+    <SocialCarousel />
   </section>
 }
 

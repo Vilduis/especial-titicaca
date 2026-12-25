@@ -57,6 +57,12 @@ for (let n = 2; n <= 8; n++) {
 for (const [file, name] of [['SUCHE', 'suche'], ['BOGA', 'boga'], ['Orestia-cuvieri', 'umanto']]) {
   for (const width of [480, 960]) await image(`src/features/04-FloraFauna/assets/${file}.webp`, `media/ecosistema/${name}-${width}.webp`, width, { trim: true })
 }
+for (const n of [1, 2, 3]) {
+  const origin = `src/features/04-FloraFauna/assets/Muestra${n}.webp`
+  const path = await output(`media/ecosistema/redes-${n}.webp`)
+  await copyFile(resolve(source, origin), path)
+  await record(path, origin, 'Copia sin cambios')
+}
 for (const icon of ['pescado', 'pato']) {
   const origin = `src/features/04-FloraFauna/assets/${icon}.png`
   const path = await output(`media/ecosistema/${icon}.png`)

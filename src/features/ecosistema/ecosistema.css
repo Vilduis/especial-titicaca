@@ -55,12 +55,28 @@
   75% { transform: translateY(6px) rotate(2deg); }
 }
 
+/* Photographs over the shore, placed by their distance to the one at the centre. */
+.social { --pos: 0; position: relative; height: 340svh; background: linear-gradient(transparent, rgb(10 24 30 / 62%) 60svh calc(100% - 60svh), transparent); }
+.social-frame { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1rem, 3svh, 2.5rem); }
+.social-frame h3 { max-width: 80%; font-family: var(--font-body); font-size: clamp(.875rem, 1.9vw, 1.3rem); font-weight: 600; letter-spacing: clamp(2px, .5vw, 5px); line-height: 1.5; text-align: center; text-transform: uppercase; text-shadow: 0 1px 16px rgb(8 20 26 / 70%); }
+.social-photos { display: grid; justify-items: center; width: 100%; }
+.social-photo { --distance: calc(var(--index) - var(--pos)); --away: max(var(--distance), -1 * var(--distance)); grid-area: 1 / 1; width: min(44rem, 88vw, 84svh); z-index: calc(10 - 4 * var(--away)); opacity: calc(1 - .65 * var(--away)); transform: translateX(calc(var(--distance) * 42vw)) scale(calc(1 - .4 * var(--away))); }
+.social-photo img { width: 100%; height: auto; border-radius: .375rem; box-shadow: 0 20px 60px rgb(0 0 0 / 45%); }
+.social-photo figcaption { font-size: clamp(.9rem, 1.6vw, 1.125rem); }
+.social-photo small { display: block; margin-top: .25rem; font-size: clamp(.7rem, 1.2vw, .875rem); letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); }
+[data-motion="reduced"] .social { height: auto; background: none; }
+[data-motion="reduced"] .social-frame { position: static; height: auto; padding-block: 4rem; }
+[data-motion="reduced"] .social-photos { gap: 4rem; }
+[data-motion="reduced"] .social-photo { grid-area: auto; opacity: 1; transform: none; }
+:root:not([data-motion="reduced"]) .social-photo figcaption { opacity: calc(2 - 5 * var(--away)); }
+
 @media (max-width: 767px) {
   .ecosystem-intro, .ecosystem-birds { place-items: end start; padding: 1rem .75rem 5rem; }
   .ecosystem-intro p, .ecosystem-birds p { font-size: 1.1rem; }
   .ecosystem-world .ecosystem-intro > div, .ecosystem-world .ecosystem-birds p { padding: 1.25rem 1.25rem 1.5rem; background: rgb(14 30 38 / 78%); backdrop-filter: blur(6px); text-shadow: none; }
   .ecosystem-intro h2 { font-size: 2rem; margin-bottom: 1.25rem; }
   .species { min-height: 180svh; }
+  .social-photo { transform: translateX(calc(var(--distance) * 50vw)) scale(calc(1 - .4 * var(--away))); }
   .species-art { height: 8rem; }
   .species-bird .species-art { height: 14rem; }
   .ecosystem-world .species-bird .species-stage { background: radial-gradient(ellipse 60% 24% at 50% 50%, rgb(196 214 218 / 40%), rgb(196 214 218 / 10%) 60%, transparent), linear-gradient(rgb(10 24 30 / 35%), rgb(10 24 30 / 35%)); }

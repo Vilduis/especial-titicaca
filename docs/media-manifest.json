@@ -212,6 +212,24 @@
     "bytes": 28020
   },
   {
+    "file": "public/media/ecosistema/redes-1.webp",
+    "origin": "src/features/04-FloraFauna/assets/Muestra1.webp",
+    "treatment": "Copia sin cambios",
+    "bytes": 138226
+  },
+  {
+    "file": "public/media/ecosistema/redes-2.webp",
+    "origin": "src/features/04-FloraFauna/assets/Muestra2.webp",
+    "treatment": "Copia sin cambios",
+    "bytes": 75832
+  },
+  {
+    "file": "public/media/ecosistema/redes-3.webp",
+    "origin": "src/features/04-FloraFauna/assets/Muestra3.webp",
+    "treatment": "Copia sin cambios",
+    "bytes": 165738
+  },
+  {
     "file": "public/media/ecosistema/pescado.png",
     "origin": "src/features/04-FloraFauna/assets/pescado.png",
     "treatment": "Copia sin cambios",

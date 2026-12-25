@@ -44,3 +44,11 @@ export const birds: Bird[] = [
   { id: 'flamenco-chileno', name: 'FLAMENCO CHILENO', scientific: 'Phoenicopterus chilensis', count: 581, status: 'PELIGRO MEDIO', Walk: FlamencoWalk, Frontal: FlamencoFrontal },
   { id: 'zampullin', name: 'ZAMPULLIN DEL TITICACA', scientific: 'Rollandia microptera', count: 1766, status: 'PELIGRO ALTO', Walk: ZampullinWalk, Frontal: ZampullinFrontal },
 ]
+
+export const socialTitle = 'Lo que no muestra las redes sociales'
+
+export const socialPhotos = [
+  { id: 'redes-1', alt: 'Desechos', description: 'Desechos en las orillas del Titicaca', credit: '2026 / Andre Poma' },
+  { id: 'redes-2', alt: 'Desechos', description: 'Desechos en las orillas del Titicaca', credit: '2026 / Andre Poma' },
+  { id: 'redes-3', alt: 'Botaderos', description: 'Botaderos en islas de los uros', credit: '2026 / Andre Poma' },
+] as const

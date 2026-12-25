@@ -169,6 +169,31 @@ test('alteración del ecosistema: los peces bajo el agua y las aves en la orilla
   expect(errors).toEqual([])
 })
 
+test('las fotos del ecosistema pasan de una en una con el scroll y en lectura simple se ven todas', async ({ page }) => {
+  await page.goto('/#aves')
+  await opened(page)
+  const photos = page.locator('.social-photo')
+  await expect(photos).toHaveCount(3)
+  await expect(page.getByRole('heading', { name: 'Lo que no muestra las redes sociales' })).toBeAttached()
+  const opacities = () => photos.evaluateAll((items) => items.map((item) => Number(getComputedStyle(item).opacity).toFixed(2)).join(' '))
+  const scrollTo = (part: number) => page.evaluate((at) => {
+    const box = document.querySelector('.social')!.getBoundingClientRect()
+    window.scrollTo({ top: box.top + scrollY + (box.height - innerHeight) * at, behavior: 'instant' })
+  }, part)
+  for (const [part, shown] of [[0.1, '1.00 0.35 0.00'], [0.5, '0.35 1.00 0.35'], [0.95, '0.00 0.35 1.00']] as const) {
+    await scrollTo(part)
+    await expect.poll(opacities).toBe(shown)
+  }
+  await expect(photos.nth(2)).toBeInViewport({ ratio: 0.99 })
+  await expect(photos.nth(2)).toContainText('Botaderos en islas de los uros')
+  await expect.poll(() => photos.nth(2).locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(790)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(opacities).toBe('1.00 1.00 1.00')
+  const tops = await photos.evaluateAll((items) => items.map((item) => item.getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]))
+  expect(tops[1][0]).toBeGreaterThan(tops[0][1])
+  expect(tops[2][0]).toBeGreaterThan(tops[1][1])
+})
+
 test('el fallo de video conserva el póster y el texto en lectura simple', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.route('**/coata-1-*.mp4', (route) => route.abort())
