@@ -95,19 +95,24 @@ export function WorldVideoScene({ scene, chapter, portal: Portal, description, l
     const cursor = { value: 0 }
     const { video } = timeline
     let knots: Knot[] = []
+    const update = (p: number) => {
+      worldFrame.flights[chapter] = within(p, timeline.flight)
+      reveal.current = smoothstep(within(p, timeline.open)) * (timeline.close ? 1 - smoothstep(within(p, timeline.close)) : 1)
+      sceneProgress.current = video === 'steps' ? alongKnots(knots, p) : within(p, video)
+    }
     gsap.to(cursor, {
       value: 1,
       ease: 'none',
       scrollTrigger: {
         trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.35, invalidateOnRefresh: true,
-        onRefresh: () => { if (video === 'steps') knots = stepKnots(section) },
+        // A refresh moves the tween without calling its onUpdate: a page opened on a
+        // step's link would otherwise keep the window closed until the next scroll.
+        onRefresh: (self) => {
+          if (video === 'steps') knots = stepKnots(section)
+          update(self.progress)
+        },
       },
-      onUpdate: () => {
-        const p = cursor.value
-        worldFrame.flights[chapter] = within(p, timeline.flight)
-        reveal.current = smoothstep(within(p, timeline.open)) * (timeline.close ? 1 - smoothstep(within(p, timeline.close)) : 1)
-        sceneProgress.current = video === 'steps' ? alongKnots(knots, p) : within(p, video)
-      },
+      onUpdate: () => update(cursor.value),
     })
 
     let drawn = ''

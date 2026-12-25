@@ -396,3 +396,13 @@ test('los testimonios se abren con clic o teclado, avanzan con su audio, devuelv
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   expect(errors).toEqual([])
 })
+
+test('un enlace directo a un paso abre su escena 3D sin tener que desplazar', async ({ page }) => {
+  for (const id of ['capachica-totora', 'capachica-promesas']) {
+    await page.goto('about:blank')
+    await page.goto(`/#${id}`)
+    await opened(page)
+    await expect(page.locator(`#${id}`)).toBeInViewport()
+    await expect(page.locator('#capachica .world-portal')).toHaveCSS('clip-path', 'none')
+  }
+})
