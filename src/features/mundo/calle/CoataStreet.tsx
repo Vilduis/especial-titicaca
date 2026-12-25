@@ -79,8 +79,6 @@ function Water() {
   </mesh>
 }
 
-const unitBox = new BoxGeometry(1, 1, 1)
-
 function Streets() {
   const streets = useMemo(() => buildStreets(), [])
   const asphalt = useMaterial(() => new MeshStandardMaterial({ color: palette.asphalt, roughness: 0.92 }))
@@ -130,11 +128,13 @@ function Town({ lite }: { lite: boolean }) {
 
 function Bridge() {
   const bridge = useMemo(() => buildBridge(), [])
+  const box = useMemo(() => new BoxGeometry(1, 1, 1), [])
   const concrete = useMaterial(() => new MeshStandardMaterial({ color: '#8e8b84', roughness: 0.9 }))
   const rail = useMaterial(() => new MeshStandardMaterial({ color: palette.bridge, roughness: 0.5, metalness: 0.2 }))
+  useEffect(() => () => box.dispose(), [box])
   return <>
-    <Instanced geometry={unitBox} material={concrete} matrices={bridge.concrete} castShadow receiveShadow />
-    <Instanced geometry={unitBox} material={rail} matrices={bridge.rails} castShadow />
+    <Instanced geometry={box} material={concrete} matrices={bridge.concrete} castShadow receiveShadow />
+    <Instanced geometry={box} material={rail} matrices={bridge.rails} castShadow />
   </>
 }
 

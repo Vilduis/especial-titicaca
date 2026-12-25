@@ -9,6 +9,7 @@
 /* The 3D street needs room: each step holds a long stretch of camera travel. */
 .scroll-scene-world .scene-step { min-height: 210svh; }
 .scroll-scene-world .scene-step:only-child { min-height: 440svh; }
+.scroll-scene-world .scene-lead { height: 120svh; }
 
 .scroll-scene-world .scene-shade { background: linear-gradient(90deg, transparent 30%, rgb(9 22 28 / 45%) 55%, rgb(9 22 28 / 85%)); }
 .scroll-scene-world .scene-copy { text-shadow: 0 1px 18px rgb(8 20 26 / 60%); }

@@ -176,6 +176,54 @@
     "bytes": 26794
   },
   {
+    "file": "public/media/ecosistema/suche-480.webp",
+    "origin": "src/features/04-FloraFauna/assets/SUCHE.webp",
+    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
+    "bytes": 17044
+  },
+  {
+    "file": "public/media/ecosistema/suche-960.webp",
+    "origin": "src/features/04-FloraFauna/assets/SUCHE.webp",
+    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
+    "bytes": 34032
+  },
+  {
+    "file": "public/media/ecosistema/boga-480.webp",
+    "origin": "src/features/04-FloraFauna/assets/BOGA.webp",
+    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
+    "bytes": 13686
+  },
+  {
+    "file": "public/media/ecosistema/boga-960.webp",
+    "origin": "src/features/04-FloraFauna/assets/BOGA.webp",
+    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
+    "bytes": 28482
+  },
+  {
+    "file": "public/media/ecosistema/umanto-480.webp",
+    "origin": "src/features/04-FloraFauna/assets/Orestia-cuvieri.webp",
+    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
+    "bytes": 13234
+  },
+  {
+    "file": "public/media/ecosistema/umanto-960.webp",
+    "origin": "src/features/04-FloraFauna/assets/Orestia-cuvieri.webp",
+    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
+    "bytes": 28020
+  },
+  {
+    "file": "public/media/ecosistema/pescado.png",
+    "origin": "src/features/04-FloraFauna/assets/pescado.png",
+    "treatment": "Copia sin cambios",
+    "bytes": 1253
+  },
+  {
+    "file": "public/media/ecosistema/pato.png",
+    "origin": "src/features/04-FloraFauna/assets/pato.png",
+    "treatment": "Copia sin cambios",
+    "bytes": 1388
+  },
+  {
     "file": "public/media/juliaca/coata-1-desktop.mp4",
     "origin": "src/features/02-Juliaca/assets/videos/juliaca_bg_com_01.mp4",
     "treatment": "H.264 sin audio, CRF 25, GOP 12, faststart; conserva duración",
@@ -248,51 +296,81 @@
     "bytes": 10746
   },
   {
-    "file": "public/media/ecosistema/suche-480.webp",
-    "origin": "src/features/04-FloraFauna/assets/SUCHE.webp",
-    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
-    "bytes": 17044
+    "file": "public/media/capachica/oveja-comiendo.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 6 recortado por silueta, luz ×1,75, sin márgenes",
+    "bytes": 34070
   },
   {
-    "file": "public/media/ecosistema/suche-960.webp",
-    "origin": "src/features/04-FloraFauna/assets/SUCHE.webp",
-    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
-    "bytes": 34032
+    "file": "public/media/capachica/oveja.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 12 recortado por silueta, luz ×1,75, sin márgenes",
+    "bytes": 36290
   },
   {
-    "file": "public/media/ecosistema/boga-480.webp",
-    "origin": "src/features/04-FloraFauna/assets/BOGA.webp",
-    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
-    "bytes": 13686
+    "file": "public/media/capachica/campesino-oveja.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 17 recortado por silueta, luz ×1,75, sin márgenes",
+    "bytes": 39816
   },
   {
-    "file": "public/media/ecosistema/boga-960.webp",
-    "origin": "src/features/04-FloraFauna/assets/BOGA.webp",
-    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
-    "bytes": 28482
+    "file": "public/media/capachica/totora-1280.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_01.mp4",
+    "treatment": "Fotograma 12, luz ×1,6, ancho 1280px",
+    "bytes": 170136
   },
   {
-    "file": "public/media/ecosistema/umanto-480.webp",
-    "origin": "src/features/04-FloraFauna/assets/Orestia-cuvieri.webp",
-    "treatment": "WebP, ancho máximo 480px, sin márgenes transparentes",
-    "bytes": 13234
+    "file": "public/media/capachica/totora-720.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_01.mp4",
+    "treatment": "Fotograma 12, luz ×1,6, ancho 720px",
+    "bytes": 58478
   },
   {
-    "file": "public/media/ecosistema/umanto-960.webp",
-    "origin": "src/features/04-FloraFauna/assets/Orestia-cuvieri.webp",
-    "treatment": "WebP, ancho máximo 960px, sin márgenes transparentes",
-    "bytes": 28020
+    "file": "public/media/capachica/orilla-1280.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 6, luz ×1,6, ancho 1280px",
+    "bytes": 115768
   },
   {
-    "file": "public/media/ecosistema/pescado.png",
-    "origin": "src/features/04-FloraFauna/assets/pescado.png",
-    "treatment": "Copia sin cambios",
-    "bytes": 1253
+    "file": "public/media/capachica/orilla-720.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 6, luz ×1,6, ancho 720px",
+    "bytes": 43388
   },
   {
-    "file": "public/media/ecosistema/pato.png",
-    "origin": "src/features/04-FloraFauna/assets/pato.png",
-    "treatment": "Copia sin cambios",
-    "bytes": 1388
+    "file": "public/media/capachica/campesino-1280.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 17, luz ×1,6, ancho 1280px",
+    "bytes": 195814
+  },
+  {
+    "file": "public/media/capachica/campesino-720.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 17, luz ×1,6, ancho 720px",
+    "bytes": 69572
+  },
+  {
+    "file": "public/media/capachica/pueblo-1280.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 32, luz ×1,6, ancho 1280px",
+    "bytes": 143032
+  },
+  {
+    "file": "public/media/capachica/pueblo-720.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 32, luz ×1,6, ancho 720px",
+    "bytes": 54294
+  },
+  {
+    "file": "public/media/capachica/cerros-1280.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 44, luz ×1,6, ancho 1280px",
+    "bytes": 173570
+  },
+  {
+    "file": "public/media/capachica/cerros-720.webp",
+    "origin": "src/features/05-Capachica/Capachica/capachica_pc_02.mp4",
+    "treatment": "Fotograma 44, luz ×1,6, ancho 720px",
+    "bytes": 63764
   }
 ]

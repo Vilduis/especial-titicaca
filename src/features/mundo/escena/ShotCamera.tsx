@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { CatmullRomCurve3, Color, Fog, MathUtils, Vector3 } from 'three'
+import { CatmullRomCurve3, Color, Fog, MathUtils, PerspectiveCamera, Vector3 } from 'three'
 import { FOG_FAR, FOG_NEAR, skyPalette } from './atmosphere.config'
 import { smooth } from './random'
 
@@ -19,11 +19,15 @@ interface Props {
   compact: boolean
   waterLevel: number
   underwaterColor: string
+  /** How far one sees under water, in metres. */
+  underwaterFar?: number
+  /** Moves the subject off centre, as fractions of the screen: left and up are positive. */
+  viewShift?: readonly [x: number, y: number]
 }
 
 /** The camera follows the reader's scroll along the keys of a shot. */
-export function ShotCamera({ keys, progress, compact, waterLevel, underwaterColor }: Props) {
-  const { camera, pointer, scene } = useThree()
+export function ShotCamera({ keys, progress, compact, waterLevel, underwaterColor, underwaterFar = 7, viewShift }: Props) {
+  const { camera, pointer, scene, size } = useThree()
   const curves = useMemo(() => ({
     eye: new CatmullRomCurve3(keys.map((key) => new Vector3(...key.eye)), false, 'centripetal'),
     look: new CatmullRomCurve3(keys.map((key) => new Vector3(...key.look)), false, 'centripetal'),
@@ -36,6 +40,13 @@ export function ShotCamera({ keys, progress, compact, waterLevel, underwaterColo
     const fog = scene.fog
     return () => { fog.color.copy(fogAir); fog.near = FOG_NEAR; fog.far = FOG_FAR }
   }, [scene])
+
+  const [shiftX, shiftY] = viewShift ?? [0, 0]
+  useEffect(() => {
+    if (!(camera instanceof PerspectiveCamera) || (!shiftX && !shiftY)) return
+    camera.setViewOffset(size.width, size.height, shiftX * size.width, shiftY * size.height, size.width, size.height)
+    return () => camera.clearViewOffset()
+  }, [camera, size, shiftX, shiftY])
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.1)
@@ -60,7 +71,7 @@ export function ShotCamera({ keys, progress, compact, waterLevel, underwaterColo
       const under = smooth(0, 1, (waterLevel + 0.02 - eye.y) / 0.12)
       fog.color.copy(fogAir).lerp(fogWater, under)
       fog.near = MathUtils.lerp(FOG_NEAR, 0, under)
-      fog.far = MathUtils.lerp(FOG_FAR, 7, under)
+      fog.far = MathUtils.lerp(FOG_FAR, underwaterFar, under)
     }
   })
   return null

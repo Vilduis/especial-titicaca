@@ -42,7 +42,7 @@ export const cameraStops: CameraStop[] = [
 /** Chapters where the camera focuses one basin at a time. */
 type FocusChapter = 'metals' | 'discharges'
 /** Chapters where the camera follows a path with the chapter's scroll. */
-export type FlightChapter = 'river' | 'archive' | 'chemicals' | 'bay' | 'ecosystem'
+export type FlightChapter = 'river' | 'archive' | 'chemicals' | 'bay' | 'ecosystem' | 'capachica'
 /** Chapters that take the camera away from the cover. */
 export type WorldChapter = FocusChapter | FlightChapter
 
@@ -77,6 +77,12 @@ export const flights: Record<FlightChapter, CameraStop[]> = {
     { eye: [-69.94, -15.86], eyeAltitude: 320, look: [-69.99, -15.84] },
     { eye: [-69.9, -15.835], eyeAltitude: 1100, look: [-70.0, -15.835] },
   ],
+  // From where the ecosystem chapter rests, north to the Capachica peninsula.
+  capachica: [
+    { eye: [-69.9, -15.835], eyeAltitude: 1100, look: [-70.0, -15.835] },
+    { eye: [-69.9, -15.79], eyeAltitude: 3600, look: [-69.87, -15.68] },
+    { eye: [-69.87, -15.72], eyeAltitude: 2600, look: [-69.83, -15.64] },
+  ],
 }
 
 // Where each chapter's clip opens and closes on screen.
@@ -84,6 +90,7 @@ export const portalPoints = {
   juliaca: [-70.133, -15.499],
   coataMouth: [-69.905, -15.605],
   punoBay: [-70.005, -15.835],
+  capachica: [-69.83, -15.64],
 } satisfies Record<string, LonLat>
 export type PortalPoint = keyof typeof portalPoints
 

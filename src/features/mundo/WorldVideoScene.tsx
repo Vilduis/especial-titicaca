@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
+import type { ComponentType } from 'react'
 import { gsap, useGSAP } from '../../core/scroll/gsap'
-import { StreetPortal } from './calle/StreetPortal'
 import { setWorldCovered, trackChapter, useWorldReady, worldFrame } from './world-progress'
-import type { PortalPoint } from './world.config'
-import type { StreetShot } from './calle/street.config'
+import type { FlightChapter, PortalPoint } from './world.config'
+import type { PortalProps } from './escena/ScenePortal'
 import type { SceneConfig } from '../../types/story'
 
 type Range = readonly [from: number, to: number]
@@ -21,8 +21,13 @@ const within = (value: number, [from, to]: Range) => clamp((value - from) / (to 
 const smoothstep = (value: number) => value * value * (3 - 2 * value)
 
 interface Props {
-  scene: SceneConfig
-  chapter: StreetShot
+  scene: Pick<SceneConfig, 'id' | 'label' | 'steps'>
+  chapter: FlightChapter
+  /** The window onto the chapter's 3D scene. */
+  portal: ComponentType<PortalProps>
+  description: string
+  /** Starts with a stretch without text, for the flight and the opening. */
+  lead?: boolean
   /** Where on the map the clip opens and closes. */
   origin: PortalPoint
   timeline: WorldVideoTimeline
@@ -30,14 +35,15 @@ interface Props {
 
 /**
  * A clip scene over the shared 3D world: the camera flies the chapter's path,
- * then the clip's street, rebuilt in 3D, opens as a circle from a place on the
+ * then the clip's scene, rebuilt in 3D, opens as a circle from a place on the
  * map, takes the screen while scroll moves its camera, and can close back
  * into that place.
  * Markup and ids match `ScrollScene`, so anchors and the flat fallback agree.
  */
-export function WorldVideoScene({ scene, chapter, origin, timeline }: Props) {
+export function WorldVideoScene({ scene, chapter, portal: Portal, description, lead, origin, timeline }: Props) {
   const ref = useRef<HTMLElement>(null)
-  const portal = useRef<HTMLDivElement>(null)
+  const windowRef = useRef<HTMLDivElement>(null)
+  const shade = useRef<HTMLDivElement>(null)
   const sceneProgress = useRef(0)
   const reveal = useRef(0)
   // Until the world has drawn, the clip shows in full, as in the flat scene.
@@ -64,7 +70,7 @@ export function WorldVideoScene({ scene, chapter, origin, timeline }: Props) {
 
     let drawn = ''
     const draw = () => {
-      const element = portal.current
+      const element = windowRef.current
       if (!element) return
       let clip = ''
       if (readyRef.current && reveal.current < 0.999) {
@@ -77,7 +83,9 @@ export function WorldVideoScene({ scene, chapter, origin, timeline }: Props) {
         clip = `circle(${radius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`
       }
       if (clip !== drawn) element.style.clipPath = drawn = clip
-      // Once the street fills the screen, the world behind it can rest.
+      // During a lead there is no text to back: the shade arrives with the window.
+      if (lead && shade.current) shade.current.style.opacity = String(readyRef.current ? reveal.current : 1)
+      // Once the scene fills the screen, the world behind it can rest.
       const box = section.getBoundingClientRect()
       setWorldCovered(scene.id, readyRef.current && reveal.current >= 0.999 && box.top <= 0 && box.bottom >= innerHeight)
     }
@@ -92,10 +100,11 @@ export function WorldVideoScene({ scene, chapter, origin, timeline }: Props) {
 
   return <section ref={ref} id={scene.id} className="scroll-scene scroll-scene-world" aria-label={scene.label} tabIndex={-1} data-world-window>
     <div className="scene-stage">
-      <div className="world-portal" ref={portal}><StreetPortal shot={chapter} progress={sceneProgress} scene={ref} description={scene.video.description} /></div>
-      <div className="scene-shade" />
+      <div className="world-portal" ref={windowRef}><Portal progress={sceneProgress} scene={ref} description={description} /></div>
+      <div className="scene-shade" ref={shade} />
     </div>
     <div className="scene-steps">
+      {lead && <div className="scene-lead" />}
       {scene.steps.map((step) => <article className="scene-step" id={step.id} key={step.id} tabIndex={-1}>
         <div className="scene-copy">
           {step.heading && <h2>{step.heading}</h2>}

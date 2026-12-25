@@ -1,11 +1,19 @@
 import { ScrollScene } from '../../components/narrative/ScrollScene'
 import { useWorldEnabled } from '../mundo/world-progress'
+import { StreetPortal } from '../mundo/calle/StreetPortal'
+import type { StreetShot } from '../mundo/calle/street.config'
+import type { PortalProps } from '../mundo/escena/ScenePortal'
 import { WorldVideoScene } from '../mundo/WorldVideoScene'
 import type { WorldVideoTimeline } from '../mundo/WorldVideoScene'
 import type { PortalPoint } from '../mundo/world.config'
 import { juliacaScenes } from './juliaca.scene'
 
 type Part = keyof typeof juliacaScenes
+
+const street = (shot: StreetShot) => function Street(props: PortalProps) {
+  return <StreetPortal shot={shot} {...props} />
+}
+const streets = { river: street('river'), chemicals: street('chemicals'), bay: street('bay') }
 
 // Over the 3D world, each clip opens from its place on the map.
 const worldScenes: Record<Part, { origin: PortalPoint; timeline: WorldVideoTimeline }> = {
@@ -20,5 +28,5 @@ const worldScenes: Record<Part, { origin: PortalPoint; timeline: WorldVideoTimel
 export function JuliacaChapter({ part }: { part: Part }) {
   const world = useWorldEnabled()
   if (!world) return <ScrollScene scene={juliacaScenes[part]} />
-  return <WorldVideoScene key={part} scene={juliacaScenes[part]} chapter={part} {...worldScenes[part]} />
+  return <WorldVideoScene key={part} scene={juliacaScenes[part]} chapter={part} portal={streets[part]} description={juliacaScenes[part].video.description} {...worldScenes[part]} />
 }

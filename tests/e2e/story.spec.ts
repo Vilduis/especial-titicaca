@@ -185,3 +185,37 @@ test('los anchos de lectura no tienen desbordamiento horizontal', async ({ page 
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   }
 })
+
+test('Capachica: la orilla se abre en 3D, sus doce pasos siguen en orden y sin 3D se leen sobre imágenes fijas', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/#capachica')
+  await opened(page)
+  const bounds = await page.locator('#capachica').evaluate((element) => ({ top: element.getBoundingClientRect().top + scrollY, travel: element.clientHeight - innerHeight }))
+  await expect(page.locator('#capachica .street-portal canvas')).toHaveCount(1)
+  await page.evaluate(({ top, travel }) => window.scrollTo({ top: top + travel * .5, behavior: 'instant' }), bounds)
+  await expect(page.locator('#capachica .world-portal')).toHaveCSS('clip-path', 'none')
+  const steps = page.locator('section[id^="capachica"] .scene-step')
+  const texts = [
+    'Los totorales del lago se están reduciendo', 'aproximadamente 42 mil habitantes', 'Riesgos de salud en', 'Ciclo de contagio',
+    'ceguera, lagrimeo, legañas', 'los pobladores sacrifican al animal', 'problemas gastrointestinales agudos', 'productores de Capachica',
+    'enfermedades renales', 'reclamos de las comunidades', 'atención especializada', 'Promesas sin respuestas',
+  ]
+  await expect(steps).toHaveCount(12)
+  await expect(steps).toContainText(texts)
+  // Back at the start, every chapter scene has let go of its canvas: only the world's is left.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(page.locator('canvas')).toHaveCount(1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('#capachica')).toHaveCount(1)
+  await expect(steps).toContainText(texts)
+  const stills = page.locator('section[id^="capachica"] .scene-poster')
+  await expect(stills).toHaveCount(5)
+  for (const still of await stills.all()) {
+    await still.scrollIntoViewIfNeeded()
+    await expect(still).toBeVisible()
+    await expect.poll(() => still.evaluate((element) => element instanceof HTMLImageElement && element.naturalWidth > 0)).toBe(true)
+  }
+  expect(errors).toEqual([])
+})

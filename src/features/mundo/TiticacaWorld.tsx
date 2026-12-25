@@ -108,7 +108,7 @@ const presence = (at: number, from: number, to: number) =>
 
 // Chapter entry and flight progress as the camera shows them (smoothed), shared
 // with labels and the river line.
-const shown = { entry: 0, flights: { river: 0, archive: 0, chemicals: 0, bay: 0, ecosystem: 0 } as Record<FlightChapter, number> }
+const shown = { entry: 0, flights: { river: 0, archive: 0, chemicals: 0, bay: 0, ecosystem: 0, capachica: 0 } as Record<FlightChapter, number> }
 
 // Scratch vectors reused every frame.
 const coverEye = new Vector3()

@@ -13,9 +13,9 @@ export const worldFrame = {
   /** Smoothed cover progress, as the camera currently shows it. */
   coverShown: 0,
   /** Entry of each chapter, 0 (off screen) → 1 (filling the viewport). */
-  entries: { river: 0, archive: 0, metals: 0, chemicals: 0, discharges: 0, bay: 0, ecosystem: 0 } as Record<WorldChapter, number>,
+  entries: { river: 0, archive: 0, metals: 0, chemicals: 0, discharges: 0, bay: 0, ecosystem: 0, capachica: 0 } as Record<WorldChapter, number>,
   /** Progress along each flight chapter's camera path, 0 → 1. */
-  flights: { river: 0, archive: 0, chemicals: 0, bay: 0, ecosystem: 0 } as Record<FlightChapter, number>,
+  flights: { river: 0, archive: 0, chemicals: 0, bay: 0, ecosystem: 0, capachica: 0 } as Record<FlightChapter, number>,
   /** Chapter on screen, and the basin it focuses (focus chapters only). */
   chapter: 'metals' as WorldChapter,
   focus: 'azangaro' as string,

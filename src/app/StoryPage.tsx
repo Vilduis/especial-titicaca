@@ -5,6 +5,7 @@ import { MetalsMap } from '../features/mapa-titicaca/MetalsMap'
 import { DischargesMap } from '../features/mapa-titicaca/DischargesMap'
 import { WorldLayer } from '../features/mundo/WorldLayer'
 import { EcosystemChapter } from '../features/ecosistema/EcosystemChapter'
+import { CapachicaChapter } from '../features/capachica/CapachicaChapter'
 import { LoadingScreen } from '../features/carga/LoadingScreen'
 import { basinMarkers } from '../features/mapa-titicaca/basin-markers'
 import { coverContent } from '../features/portada/portada.content'
@@ -22,6 +23,7 @@ export function StoryPage() {
       <DischargesMap />
       <JuliacaChapter part="bay" />
       <EcosystemChapter />
+      <CapachicaChapter />
     </main>
   </>
 }

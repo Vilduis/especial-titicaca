@@ -3,6 +3,7 @@ import { resolve, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import sharp from 'sharp'
+import { cutouts } from './capachica-cutouts.mjs'
 
 // Deterministic, one-way migration. Only writes generated assets in this app.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -78,6 +79,31 @@ for (let n = 1; n <= 3; n++) {
     await record(poster, origin, 'Póster extraído en 0,5 s')
   }
 }
+// Capachica: figures cut out of the original clip and stills from it. The clips
+// are very dark, so frames are brightened.
+const capachica = (clip) => `src/features/05-Capachica/Capachica/capachica_pc_0${clip}.mp4`
+// `number` counts from 1.
+const frame = (clip, number) => execFileSync('ffmpeg', ['-v', 'error', '-i', resolve(source, capachica(clip)), '-vf', `select=eq(n\\,${number - 1})`, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], { maxBuffer: 20 * 1024 * 1024 })
+for (const [name, cut] of Object.entries(cutouts)) {
+  const points = (list) => list.split(' ').map((pair) => pair.split(',').map((value, axis) => cut.origin[axis] + Number(value) / 2).join(' '))
+  const paths = cut.shapes.map((shape) => `<path fill="#fff" fill-rule="evenodd" d="${shape.map((list) => `M${points(list).join('L')}Z`).join('')}"/>`).join('')
+  const mask = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">${paths}</svg>`)).extractChannel('alpha').raw().toBuffer()
+  const raw = { width: 1920, height: 1080 }
+  const lit = await sharp(frame(2, cut.frame)).removeAlpha().linear(1.75, 0).raw().toBuffer()
+  const masked = await sharp(lit, { raw: { ...raw, channels: 3 } }).joinChannel(mask, { raw: { ...raw, channels: 1 } }).png().toBuffer()
+  const path = await output(`media/capachica/${name}.webp`)
+  await sharp(masked).trim().webp({ quality: 88, alphaQuality: 90 }).toFile(path)
+  await record(path, capachica(2), `Fotograma ${cut.frame} recortado por silueta, luz ×1,75, sin márgenes`)
+}
+for (const [name, clip, number] of [['totora', 1, 12], ['orilla', 2, 6], ['campesino', 2, 17], ['pueblo', 2, 32], ['cerros', 2, 44]]) {
+  const still = await sharp(frame(clip, number)).linear(1.6, 0).png().toBuffer()
+  for (const width of [1280, 720]) {
+    const path = await output(`media/capachica/${name}-${width}.webp`)
+    await sharp(still).resize({ width }).webp({ quality: 80 }).toFile(path)
+    await record(path, capachica(clip), `Fotograma ${number}, luz ×1,6, ancho ${width}px`)
+  }
+}
+
 await mkdir(resolve(root, 'docs'), { recursive: true })
 await writeFile(resolve(root, 'docs/media-manifest.json'), JSON.stringify(records, null, 2) + '\n')
 console.log(`Preparados ${records.length} recursos: ${(records.reduce((sum, asset) => sum + asset.bytes, 0) / 1048576).toFixed(1)} MB. Procedencia: docs/media-manifest.json`)

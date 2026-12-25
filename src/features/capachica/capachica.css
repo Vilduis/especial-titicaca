@@ -1,0 +1,8 @@
+/* Shorter steps than the streets'; CapachicaChapter's timeline counts on this height. */
+#capachica.scroll-scene-world .scene-step { min-height: 130svh; }
+/* A bright sky and pale ground behind the text ask for a deeper shade. */
+@media (min-width: 768px) {
+  #capachica.scroll-scene-world .scene-shade { background: linear-gradient(90deg, transparent 32%, rgb(9 22 28 / 62%) 52%, rgb(9 22 28 / 88%)); }
+}
+/* In linear reading the stills keep their frame, so nobody is cropped. */
+[data-motion="reduced"] section[id^="capachica"] .scene-stage { height: auto; aspect-ratio: 16 / 9; }

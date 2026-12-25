@@ -26,5 +26,6 @@
   --color-mist: #e7eeed;
   --color-accent: #b8d6dc;
   --color-line: #536b72;
+  --color-cycle: #C03A84;
   --page-gutter: clamp(1.25rem, 6vw, 7rem);
 }
