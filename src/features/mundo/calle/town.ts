@@ -57,11 +57,11 @@ class Buckets {
   }
 }
 
-export interface Instances { matrices: Matrix4[]; colors: Color[] }
+interface Instances { matrices: Matrix4[]; colors: Color[] }
 const dummy = new Object3D()
-const place = (x: number, y: number, z: number, sx = 1, sy = 1, sz = sx, ry = 0, rx = 0, rz = 0) => {
+const place = (x: number, y: number, z: number, sx = 1, sy = 1, sz = sx, ry = 0) => {
   dummy.position.set(x, y, z)
-  dummy.rotation.set(rx, ry, rz)
+  dummy.rotation.set(0, ry, 0)
   dummy.scale.set(sx, sy, sz)
   dummy.updateMatrix()
   return dummy.matrix.clone()
@@ -189,7 +189,6 @@ export function buildStreets() {
   strip(asphalt, -520, -BANK_ROAD.inner, BRIDGE_Z - CROSS_ROAD, BRIDGE_Z + CROSS_ROAD, 0.06)
   strip(asphalt, BANK_ROAD.inner, 520, BRIDGE_Z - CROSS_ROAD, BRIDGE_Z + CROSS_ROAD, 0.06)
   for (let x = 24; x < 520; x += 9) for (const s of [1, -1]) strip(marks, s * x, s * (x + 3), BRIDGE_Z - 0.1, BRIDGE_Z + 0.1, 0.075)
-  // Lamp posts along both river streets.
   const posts: Matrix4[] = []
   for (let z = 120; z > -300; z -= 28) for (const s of [1, -1]) posts.push(place(s * (BANK_ROAD.inner - 0.6), 4, z + s * 7, 1, 1))
   return { asphalt, sidewalks, marks, posts }

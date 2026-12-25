@@ -48,7 +48,8 @@ export function trackChapter(trigger: Element, chapter: WorldChapter, onClaim?: 
   return () => { worldFrame.entries[chapter] = 0 }
 }
 
-// Only "ready" changes React output (the cover illustration fades out).
+// Only "ready" (the cover illustration fades out) and "covered" (the world stops
+// drawing) re-render React.
 let ready = false
 const listeners = new Set<() => void>()
 export function setWorldReady(value: boolean) {

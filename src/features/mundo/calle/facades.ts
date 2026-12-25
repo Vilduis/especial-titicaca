@@ -166,8 +166,6 @@ function roof() {
   return element
 }
 
-export type FacadeSet = ReturnType<typeof buildFacades>
-
 export function buildFacades(anisotropy: number) {
   const kinds: FacadeKind[] = ['teal', 'brickFrame', 'glass', 'plaster', 'rawBrick']
   const streetKinds: StreetKind[] = ['doors', 'shop']

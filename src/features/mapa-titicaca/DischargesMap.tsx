@@ -69,7 +69,7 @@ function DischargesFlat() {
     <nav className="discharge-navigation" aria-label="Explorar vertimientos por cuenca">{discharges.map((item) => <StoryLink key={item.id} href={`#vertimiento-${item.id}`}>{item.name}</StoryLink>)}</nav>
     <div className="discharge-layout">
       <div className="discharge-art" aria-hidden="true"><div className="discharge-crop">{discharges.map((item, index) => <img key={item.id} src={asset(`media/mapas/vertimientos-${item.frame}.webp`)} alt="" className={active === index ? 'is-active' : ''} width="1920" height="1080" loading="lazy" />)}</div></div>
-      <div className="discharge-steps">{discharges.map((item) => <article className="discharge-step" id={`vertimiento-${item.id}`} key={item.id} tabIndex={-1}>
+      <div>{discharges.map((item) => <article className="discharge-step" id={`vertimiento-${item.id}`} key={item.id} tabIndex={-1}>
         <div className="discharge-step-content">
           <DischargeDetail item={item} />
           <picture className="discharge-mobile-image"><source media="(max-width: 767px)" srcSet={asset(`media/mapas/vertimientos-${item.frame}-mobile.webp`)} /><img src={asset(`media/mapas/vertimientos-${item.frame}.webp`)} alt={`Gráfico original de fuentes contaminantes en la cuenca ${item.name}; los datos están transcritos arriba.`} width="1920" height="1080" loading="lazy" /></picture>

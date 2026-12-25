@@ -5,7 +5,7 @@ import { useMediaProximity } from '../../../core/media/useMediaProximity'
 import { isSoftwareRenderer } from '../world-progress'
 import type { StreetShot } from './street.config'
 
-// The street is only fetched when a clip chapter comes near.
+// Separate chunk: WorldLayer preloads it during the loading screen.
 const CoataStreet = lazy(() => import('./CoataStreet'))
 
 interface Props {

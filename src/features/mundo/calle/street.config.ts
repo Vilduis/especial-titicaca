@@ -5,7 +5,7 @@
 
 export type StreetShot = 'river' | 'chemicals' | 'bay'
 
-/** Channel: centre line, half widths at the top and at the bed, and depth. */
+/** Channel: half widths at the top and at the bed, and depth. */
 export const CHANNEL = { top: 8, bed: 3.6, depth: 3.4 }
 export const WATER_LEVEL = -2.4
 /** Streets along both banks, and the street the bridge carries. */
@@ -17,7 +17,7 @@ export const CROSS_ROAD = 4.5
 export const channelX = (z: number) => 2.6 * Math.sin(z * 0.017) + 1.4 * Math.sin(z * 0.043 + 1)
 
 type V3 = readonly [x: number, y: number, z: number]
-export interface StreetKey { eye: V3; look: V3 }
+interface StreetKey { eye: V3; look: V3 }
 
 // Positions on the channel are written relative to its centre line.
 const onRiver = (dx: number, y: number, z: number): V3 => [channelX(z) + dx, y, z]

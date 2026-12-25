@@ -92,18 +92,6 @@
     "bytes": 12170
   },
   {
-    "file": "public/media/mapas/vertimientos-1.webp",
-    "origin": "public/images/cuencas1.png",
-    "treatment": "WebP, ancho máximo 1920px",
-    "bytes": 33048
-  },
-  {
-    "file": "public/media/mapas/vertimientos-1-mobile.webp",
-    "origin": "public/images/cuencasmobil1.png",
-    "treatment": "WebP, ancho máximo 824px",
-    "bytes": 11772
-  },
-  {
     "file": "public/media/mapas/vertimientos-2.webp",
     "origin": "public/images/cuencas2.png",
     "treatment": "WebP, ancho máximo 1920px",

@@ -143,7 +143,7 @@ function CameraRig({ terrain, compact }: { terrain: Terrain; compact: boolean })
     const dt = Math.min(delta, 0.1)
     cover.current = MathUtils.damp(cover.current, worldFrame.cover, 2.4, dt)
     worldFrame.coverShown = cover.current
-    // Only one chapter is on screen at a time; opaque chapters separate them.
+    // One entry blend serves every chapter: only one holds the camera at a time.
     shown.entry = MathUtils.damp(shown.entry, Math.max(...Object.values(worldFrame.entries)), 3, dt)
     for (const chapter of Object.keys(shown.flights) as FlightChapter[]) {
       shown.flights[chapter] = MathUtils.damp(shown.flights[chapter], worldFrame.flights[chapter], 3, dt)

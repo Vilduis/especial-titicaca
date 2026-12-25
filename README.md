@@ -131,15 +131,6 @@ pnpm test:e2e
 
 Las pruebas cubren anclas/historial, archivo, datos, video hacia adelante y atrás, selección de variante móvil, fallo de medios, diálogo, movimiento reducido y desbordamiento en 360/390/768/1440 px. El reproductor externo se simula en la prueba del diálogo: no verifica disponibilidad o reproducción de YouTube.
 
-Para capturas de escritorio/móvil del build actual:
-
-```sh
-pnpm build
-node scripts/capture-review.mjs
-```
-
-Se guardan en `.impeccable/review/`, excluido del control de versiones.
-
 ## Estado y siguientes etapas
 
 El alcance de esta versión corresponde a las fases iniciales de `plan.md`. Flora y fauna, Capachica, denuncias y créditos completos siguen pendientes de migración.

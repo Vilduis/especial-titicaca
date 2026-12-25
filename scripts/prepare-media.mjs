@@ -48,7 +48,7 @@ for (let n = 1; n <= 4; n++) {
 }
 await image('public/mapa_titicaca.png', 'media/mapas/metales.webp', 1920)
 await image('public/mapa_titicaca_mobile.png', 'media/mapas/metales-mobile.webp', 824)
-for (let n = 1; n <= 8; n++) {
+for (let n = 2; n <= 8; n++) {
   await image(`public/images/cuencas${n}.png`, `media/mapas/vertimientos-${n}.webp`, 1920)
   await image(`public/images/cuencasmobil${n}.png`, `media/mapas/vertimientos-${n}-mobile.webp`, 824)
 }

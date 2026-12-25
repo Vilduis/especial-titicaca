@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export interface ScrollContextValue {
+interface ScrollContextValue {
   reducedMotion: boolean
   goTo: (id: string, options?: { immediate?: boolean; history?: boolean }) => void
   lock: () => () => void

@@ -12,7 +12,7 @@ const weights = {
   firstFrame: 1,
   street: 1,
 } as const
-export type LoadingTask = keyof typeof weights
+type LoadingTask = keyof typeof weights
 
 const total = Object.values(weights).reduce((sum, weight) => sum + weight, 0)
 const done = new Set<LoadingTask>()

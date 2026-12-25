@@ -19,7 +19,7 @@ export interface DemMeta {
 export type LonLat = readonly [lon: number, lat: number]
 
 /** One camera stop per narrative step: where the camera is and what it looks at. */
-export interface CameraStop {
+interface CameraStop {
   eye: LonLat
   eyeAltitude: number // metres above the lake
   look: LonLat
@@ -43,7 +43,7 @@ export const cameraStops: CameraStop[] = [
 ]
 
 /** Chapters where the camera focuses one basin at a time. */
-export type FocusChapter = 'metals' | 'discharges'
+type FocusChapter = 'metals' | 'discharges'
 /** Chapters where the camera follows a path with the chapter's scroll. */
 export type FlightChapter = 'river' | 'archive' | 'chemicals' | 'bay' | 'ecosystem'
 /** Chapters that take the camera away from the cover. */
@@ -90,7 +90,7 @@ export const portalPoints = {
 } satisfies Record<string, LonLat>
 export type PortalPoint = keyof typeof portalPoints
 
-export type LabelKind = 'city' | 'river' | 'basin'
+type LabelKind = 'city' | 'river' | 'basin'
 
 export interface WorldLabel {
   id: string

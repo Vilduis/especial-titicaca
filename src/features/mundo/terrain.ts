@@ -5,7 +5,7 @@ import { trackTask } from '../../core/loading/loading-progress'
 import { EXAGGERATION, LAKE_LEVEL } from './world.config'
 import type { DemMeta, LonLat } from './world.config'
 
-export interface Grid {
+interface Grid {
   meta: DemMeta
   heights: Uint16Array
   lake: Uint8Array

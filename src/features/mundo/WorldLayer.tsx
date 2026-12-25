@@ -8,9 +8,9 @@ const TiticacaWorld = lazy(() => trackTask('world', import('./TiticacaWorld')))
 
 /**
  * One persistent 3D world behind the whole story. Chapters show it by leaving
- * their background transparent and marking the area with `data-world-window`;
- * opaque chapters simply cover it. It only renders while a window is on screen,
- * so the camera keeps its place between chapters instead of cutting.
+ * their background transparent and marking the area with `data-world-window`.
+ * It only renders while a window is on screen, so the camera keeps its place
+ * between chapters instead of cutting.
  */
 export function WorldLayer() {
   const enabled = useWorldEnabled()

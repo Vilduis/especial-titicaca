@@ -1,6 +1,6 @@
 # Plan de mejora — Especial Titicaca
 
-Estado: plan aprobado. Primera entrega de portada + Juliaca implementada; ver `README.md` y `docs/primera-entrega.md`. Migración de capítulos posteriores pendiente de validar este recorrido.
+Estado: plan aprobado. Primera entrega de portada + Juliaca implementada; ver `README.md`. Migración de capítulos posteriores pendiente de validar este recorrido.
 
 ## 1. Objetivo y alcance confirmado
 
